@@ -412,9 +412,6 @@
   .current-price {
     font-size: 20px;
   }
-  .product-quantity {
-    min-width: 104px;
-  }
 }
 
 .product-quantity[hidden],
@@ -451,11 +448,6 @@
 
 .product-buy-row {
   align-items: stretch;
-}
-
-.product-quantity {
-  min-width: 116px;
-  width: auto;
 }
 
 .product-add-button {
@@ -581,11 +573,6 @@
 
   .product-buy-row {
     gap: 8px;
-  }
-
-  .product-quantity {
-    min-width: 112px;
-    padding: 4px;
   }
 
   .product-quantity button {
