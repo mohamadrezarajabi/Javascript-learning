@@ -5,7 +5,7 @@ const productNotice = document.querySelector("#product-notice");
 
 const basket = JSON.parse(localStorage.getItem("basket")) || {};
 
-let quantity = 1;
+let quantity = 0;
 let selectedProduct = null;
 
 function formatNumber(number) {
@@ -54,12 +54,16 @@ function renderProduct(product) {
 
   const stockText = product.inStock ? "موجود" : "ناموجود";
   document.querySelector("#product-stock").textContent = stockText;
-  document.querySelector("#fact-category").textContent =
-    product.categoryLabel;
+  document.querySelector("#fact-category").textContent = product.categoryLabel;
   document.querySelector("#fact-stock").textContent = stockText;
   document.querySelector("#fact-id").textContent = product.id;
 
   renderPrice(product);
+
+  quantity = basket[product.id] || 0;
+
+  document.querySelector("#quantity-value").textContent =
+    formatNumber(quantity);
 
   const addButton = document.querySelector("#add-to-basket");
 
@@ -95,16 +99,18 @@ document.querySelector("#quantity-plus").addEventListener("click", function () {
     formatNumber(quantity);
 });
 
-document.querySelector("#quantity-minus").addEventListener("click", function () {
-  if (!selectedProduct || !selectedProduct.inStock || quantity === 1) return;
+document
+  .querySelector("#quantity-minus")
+  .addEventListener("click", function () {
+    if (!selectedProduct || !selectedProduct.inStock || quantity === 0) return;
 
-  quantity--;
-  document.querySelector("#quantity-value").textContent =
-    formatNumber(quantity);
-});
+    quantity--;
+    document.querySelector("#quantity-value").textContent =
+      formatNumber(quantity);
+  });
 
 document.querySelector("#add-to-basket").addEventListener("click", function () {
-  if (!selectedProduct || !selectedProduct.inStock) return;
+  if (!selectedProduct || !selectedProduct.inStock || quantity === 0) return;
 
   const productId = selectedProduct.id;
   basket[productId] = (basket[productId] || 0) + quantity;
@@ -115,8 +121,9 @@ document.querySelector("#add-to-basket").addEventListener("click", function () {
   const feedback = document.querySelector("#product-feedback");
   feedback.textContent = `${formatNumber(quantity)} عدد به سبد خرید اضافه شد.`;
 
-  quantity = 1;
-  document.querySelector("#quantity-value").textContent = formatNumber(quantity);
+  quantity = 0;
+  document.querySelector("#quantity-value").textContent =
+    formatNumber(quantity);
 });
 
 render();
