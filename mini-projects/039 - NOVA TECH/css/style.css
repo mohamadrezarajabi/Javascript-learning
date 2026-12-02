@@ -1016,3 +1016,136 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Single-column product cards on small screens */
+@media (max-width: 550px) {
+  .cards-ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .card-li {
+    display: grid;
+    grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+    column-gap: 14px;
+    row-gap: 5px;
+    align-items: center;
+    min-height: 148px;
+    padding: 12px;
+    text-align: right;
+  }
+
+  .card-category {
+    top: 8px;
+    left: 8px;
+    max-width: calc(34% - 12px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 9px;
+  }
+
+  .card-image {
+    grid-column: 1;
+    grid-row: 1 / 6;
+    width: 100%;
+    height: 100%;
+    min-height: 124px;
+    margin: 0;
+  }
+
+  .card-title {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    text-align: right;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .card-rating {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: flex-start;
+    min-height: 0;
+    margin: 0;
+    font-size: 10px;
+  }
+
+  .card-price {
+    grid-column: 2;
+    grid-row: 3;
+    justify-content: flex-start;
+    min-height: 0;
+    margin: 0;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .card-price strong {
+    font-size: 12px;
+  }
+
+  .old-price,
+  .discount-badge {
+    font-size: 9px;
+  }
+
+  .card-add-button,
+  .append-product {
+    grid-column: 2;
+    grid-row: 4;
+    width: 100%;
+    min-height: 34px;
+    margin: 0;
+  }
+
+  .card-add-button {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .append-product {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .append-product button {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .card-details-button {
+    grid-column: 2;
+    grid-row: 5;
+    width: 100%;
+    min-height: 34px;
+    margin: 0;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card-li {
+    grid-template-columns: minmax(84px, 32%) minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 10px;
+  }
+
+  .card-image {
+    min-height: 116px;
+  }
+
+  .card-title {
+    font-size: 11px;
+  }
+
+  .card-price strong {
+    font-size: 11px;
+  }
+}
+
