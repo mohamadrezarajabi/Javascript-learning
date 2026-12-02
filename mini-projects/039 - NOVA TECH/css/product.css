@@ -416,3 +416,8 @@
     min-width: 104px;
   }
 }
+
+.product-quantity[hidden],
+.product-add-button[hidden] {
+  display: none;
+}
