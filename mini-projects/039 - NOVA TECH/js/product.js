@@ -70,7 +70,11 @@ function renderProduct(product) {
     `(${formatNumber(product.reviews)} نظر)`;
 
   const stockText = product.inStock ? "موجود" : "ناموجود";
+
   document.querySelector("#product-stock").textContent = stockText;
+  document.querySelector("#product-stock").style.cssText = product.inStock
+    ? "color: #33b533; background-color: rgb(44 189 55 / 15%);"
+    : "color: #d32a2a; background-color: rgb(151 16 36 / 28%);";
   document.querySelector("#fact-category").textContent = product.categoryLabel;
   document.querySelector("#fact-stock").textContent = stockText;
   document.querySelector("#fact-id").textContent = product.id;
@@ -116,9 +120,8 @@ function changeBasketQuantity(change) {
     feedback.textContent = "محصول از سبد خرید حذف شد.";
   } else {
     basket[productId] = newQuantity;
-    feedback.textContent = change > 0
-      ? "یک عدد به سبد خرید اضافه شد."
-      : "یک عدد از سبد خرید کم شد.";
+    feedback.textContent =
+      change > 0 ? "یک عدد به سبد خرید اضافه شد." : "یک عدد از سبد خرید کم شد.";
   }
 
   saveBasket();
@@ -129,9 +132,11 @@ document.querySelector("#quantity-plus").addEventListener("click", function () {
   changeBasketQuantity(1);
 });
 
-document.querySelector("#quantity-minus").addEventListener("click", function () {
-  changeBasketQuantity(-1);
-});
+document
+  .querySelector("#quantity-minus")
+  .addEventListener("click", function () {
+    changeBasketQuantity(-1);
+  });
 
 addButton.addEventListener("click", function () {
   if (!selectedProduct || !selectedProduct.inStock) return;

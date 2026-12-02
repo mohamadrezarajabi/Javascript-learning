@@ -277,18 +277,18 @@
   gap: 11px;
 }
 .product-quantity {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-width: 116px;
-  padding: 5px;
-  border: 1px solid var(--color-border);
-  border-radius: 11px;
-  background: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 100%;
+    padding: 5px;
+    border: 1px solid var(--color-border);
+    border-radius: 11px;
+    background: var(--color-surface);
 }
 .product-quantity button {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-radius: 8px;
   background: var(--color-surface-hover);
@@ -299,7 +299,7 @@
 .product-quantity strong {
   min-width: 20px;
   text-align: center;
-  font-size: 13px;
+  font-size: 20px;
 }
 .product-add-button {
   flex: 1;
