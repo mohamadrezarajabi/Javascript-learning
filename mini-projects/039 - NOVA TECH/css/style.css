@@ -189,7 +189,7 @@ body {
 
 .search-bar {
   position: relative;
-  width: 600px;
+  width: 70%;
   direction: rtl;
 }
 
@@ -621,6 +621,12 @@ main {
   .cards-ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .search-bar {
+    width: 100%;
+  }
+  .logo{
+    display: none;
+  }
 }
 
 @media (max-width: 650px) {
@@ -734,10 +740,6 @@ body {
   min-width: 0;
 }
 
-.search-bar {
-  width: 100%;
-  min-width: 0;
-}
 
 .search-bar input {
   min-width: 0;
