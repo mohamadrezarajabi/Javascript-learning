@@ -2,6 +2,10 @@ const productImage = document.querySelector("#product-image");
 const productCartCount = document.querySelector(".product-cart-count");
 const productContent = document.querySelector("#product-content");
 const productNotice = document.querySelector("#product-notice");
+const quantityControls = document.querySelector("#product-quantity");
+const quantityValue = document.querySelector("#quantity-value");
+const addButton = document.querySelector("#add-to-basket");
+const feedback = document.querySelector("#product-feedback");
 
 const basket = JSON.parse(localStorage.getItem("basket")) || {};
 
@@ -16,12 +20,25 @@ function formatPrice(price) {
   return `${formatNumber(price)} تومان`;
 }
 
+function saveBasket() {
+  localStorage.setItem("basket", JSON.stringify(basket));
+  updateBasketCount();
+}
+
 function updateBasketCount() {
   const total = Object.values(basket).reduce(function (sum, count) {
     return sum + count;
   }, 0);
 
   productCartCount.textContent = formatNumber(total);
+}
+
+function updatePurchaseControls() {
+  quantity = selectedProduct ? basket[selectedProduct.id] || 0 : 0;
+
+  quantityValue.textContent = formatNumber(quantity);
+  quantityControls.hidden = quantity === 0;
+  addButton.hidden = quantity > 0;
 }
 
 function renderPrice(product) {
@@ -60,17 +77,14 @@ function renderProduct(product) {
 
   renderPrice(product);
 
-  quantity = basket[product.id] || 0;
-
-  document.querySelector("#quantity-value").textContent =
-    formatNumber(quantity);
-
-  const addButton = document.querySelector("#add-to-basket");
-
   if (!product.inStock) {
     addButton.disabled = true;
     addButton.textContent = "این محصول ناموجود است";
+    quantityControls.hidden = true;
+    return;
   }
+
+  updatePurchaseControls();
 }
 
 function render() {
@@ -91,39 +105,41 @@ function render() {
   updateBasketCount();
 }
 
-document.querySelector("#quantity-plus").addEventListener("click", function () {
+function changeBasketQuantity(change) {
   if (!selectedProduct || !selectedProduct.inStock) return;
 
-  quantity++;
-  document.querySelector("#quantity-value").textContent =
-    formatNumber(quantity);
+  const productId = selectedProduct.id;
+  const newQuantity = (basket[productId] || 0) + change;
+
+  if (newQuantity <= 0) {
+    delete basket[productId];
+    feedback.textContent = "محصول از سبد خرید حذف شد.";
+  } else {
+    basket[productId] = newQuantity;
+    feedback.textContent = change > 0
+      ? "یک عدد به سبد خرید اضافه شد."
+      : "یک عدد از سبد خرید کم شد.";
+  }
+
+  saveBasket();
+  updatePurchaseControls();
+}
+
+document.querySelector("#quantity-plus").addEventListener("click", function () {
+  changeBasketQuantity(1);
 });
 
-document
-  .querySelector("#quantity-minus")
-  .addEventListener("click", function () {
-    if (!selectedProduct || !selectedProduct.inStock || quantity === 0) return;
+document.querySelector("#quantity-minus").addEventListener("click", function () {
+  changeBasketQuantity(-1);
+});
 
-    quantity--;
-    document.querySelector("#quantity-value").textContent =
-      formatNumber(quantity);
-  });
+addButton.addEventListener("click", function () {
+  if (!selectedProduct || !selectedProduct.inStock) return;
 
-document.querySelector("#add-to-basket").addEventListener("click", function () {
-  if (!selectedProduct || !selectedProduct.inStock || quantity === 0) return;
-
-  const productId = selectedProduct.id;
-  basket[productId] = (basket[productId] || 0) + quantity;
-
-  localStorage.setItem("basket", JSON.stringify(basket));
-  updateBasketCount();
-
-  const feedback = document.querySelector("#product-feedback");
-  feedback.textContent = `${formatNumber(quantity)} عدد به سبد خرید اضافه شد.`;
-
-  quantity = 0;
-  document.querySelector("#quantity-value").textContent =
-    formatNumber(quantity);
+  basket[selectedProduct.id] = 1;
+  saveBasket();
+  updatePurchaseControls();
+  feedback.textContent = "محصول به سبد خرید اضافه شد.";
 });
 
 render();
