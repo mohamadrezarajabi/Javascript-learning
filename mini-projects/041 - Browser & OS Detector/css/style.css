@@ -1,0 +1,130 @@
+body {
+  background-color: #161515;
+  --color-accent: #fff;
+  font-family: "Vazirmatn";
+}
+
+.container {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  color: #394f72;
+}
+
+.container h1 {
+  line-height: 1.4;
+  color: #c0c0c0;
+  font-size: clamp(20px, 5vw, 32px);
+  text-align: center;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  max-width: 550px;
+  margin: 30px auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #171b27;
+  border: 1px solid #293247;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+td {
+  padding: 22px;
+}
+
+tr + tr td {
+  border-top: 1px solid #293247;
+}
+
+.svg-brower,
+.svg-system {
+  width: 65px;
+  height: 65px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 42px;
+}
+
+.title {
+  text-align: right;
+}
+
+.title p:first-child {
+  margin: 0 0 8px;
+  color: #929bb0;
+  font-size: 14px;
+}
+
+.subtitle-td_broswer,
+.subtitle-td_system {
+  margin: 0;
+  color: #f1f3f9;
+  font-size: 19px;
+  font-weight: 600;
+  direction: ltr;
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  td {
+    padding: 16px;
+  }
+
+  .svg-brower,
+  .svg-system {
+    width: 50px;
+    height: 50px;
+    background-size: 34px;
+  }
+
+  .subtitle-td_broswer,
+  .subtitle-td_system {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  table {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  table {
+    width: 100%;
+    max-width: 100%;
+    margin: 20px auto;
+  }
+
+  td {
+    padding: 12px;
+  }
+
+  .svg-brower,
+  .svg-system {
+    width: 45px;
+    height: 45px;
+    background-size: 30px;
+  }
+
+  .subtitle-td_broswer,
+  .subtitle-td_system {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .title p:first-child {
+    font-size: 12px;
+  }
+}
