@@ -1,0 +1,53 @@
+body {
+  background-color: #161515;
+  --color-accent: #fff;
+}
+
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 35px;
+  height: 35px;
+  border: 2px solid #a855f7;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  background: rgba(168, 85, 247, 0.08);
+  box-shadow:
+    0 0 15px rgba(168, 85, 247, 0.4),
+    inset 0 0 10px rgba(168, 85, 247, 0.2);
+  backdrop-filter: blur(3px);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.cursor-follower::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: #c084fc;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #a855f7;
+}
+
+.cursor-follower.hover {
+  width: 55px;
+  height: 55px;
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.12);
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+}
+
+.cursor-follower.active {
+  width: 65px;
+  height: 65px;
+  background: rgba(168, 85, 247, 0.2);
+  box-shadow:
+    0 0 25px rgba(168, 85, 247, 0.5),
+    0 0 60px rgba(168, 85, 247, 0.3);
+}
