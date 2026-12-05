@@ -1,0 +1,97 @@
+body {
+  background: #f5f7fa;
+  font-family: "Vazirmatn", sans-serif;
+  color: #172033;
+  padding: 20px;
+  --color-accent: #000000;
+  font-family: "Vazirmatn";
+}
+
+.container{
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.main {
+  max-width: 390px;
+  text-align: center;
+  padding: 42px 25px;
+  background: #fff;
+  border: 1px solid #e9edf2;
+  border-radius: 12px;
+}
+
+.icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef3ff;
+  color: #3769d6;
+  border-radius: 12px;
+}
+
+.icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+h1 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 13px;
+  color: #7b8494;
+  line-height: 1.8;
+}
+
+.status {
+  margin-top: 30px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status.online {
+  background: #eaf8ef;
+  color: #168344;
+}
+
+.status.offline {
+  background: #fff0f0;
+  color: #d33c3c;
+}
+
+.indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.note {
+  margin-top: 22px;
+  font-size: 11px;
+  color: #9aa2af;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 35px 20px;
+  }
+
+  h1 {
+    font-size: 19px;
+  }
+}
