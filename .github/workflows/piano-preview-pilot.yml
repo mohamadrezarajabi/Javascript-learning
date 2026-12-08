@@ -6,6 +6,7 @@ on:
       - main
       - feature/automatic-telegram-previews
       - fix/telegram-preview-automation-tested
+      - test/telegram-preview-new-project
     paths:
       - "mini-projects/**"
       - ".github/workflows/piano-preview-pilot.yml"
