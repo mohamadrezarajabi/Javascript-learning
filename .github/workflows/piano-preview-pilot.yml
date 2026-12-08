@@ -1,38 +1,40 @@
-name: Piano Telegram Preview Pilot
+name: Automatic Telegram Link Previews
 
 on:
   push:
     branches:
-      - feature/telegram-preview-piano-pilot
+      - main
+      - feature/automatic-telegram-previews
     paths:
-      - "mini-projects/043 - Piano/index.html"
+      - "mini-projects/**"
       - ".github/workflows/piano-preview-pilot.yml"
+      - ".github/scripts/generate-previews.cjs"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: piano-preview-pilot
+  group: telegram-previews-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  capture-preview:
+  generate-previews:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout pilot branch
+      - name: Checkout pushed revision
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-          persist-credentials: true
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install Playwright
+      - name: Install Playwright and Chromium
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
@@ -40,82 +42,27 @@ jobs:
       - name: Serve repository
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/preview-server.log 2>&1 &
-          for attempt in {1..20}; do
-            if curl --fail http://127.0.0.1:4173/mini-projects/043%20-%20Piano/index.html >/dev/null; then
+          for attempt in {1..30}; do
+            if curl --fail http://127.0.0.1:4173/mini-projects/ >/dev/null; then
               break
             fi
             sleep 1
           done
 
-      - name: Render project and capture 1200x630 screenshot
-        run: |
-          node <<'NODE'
-          const { chromium } = require("playwright");
-          const fs = require("node:fs");
+      - name: Generate Open Graph metadata and screenshots
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node .github/scripts/generate-previews.cjs
 
-          (async () => {
-            const browser = await chromium.launch({ headless: true });
-            const page = await browser.newPage({
-              viewport: { width: 1200, height: 630 },
-              deviceScaleFactor: 1
-            });
-            const errors = [];
-            page.on("pageerror", error => errors.push(error.message));
-
-            const response = await page.goto(
-              "http://127.0.0.1:4173/mini-projects/043%20-%20Piano/index.html",
-              { waitUntil: "networkidle", timeout: 60000 }
-            );
-
-            if (!response || !response.ok()) {
-              throw new Error("Piano page failed to load: " + (response && response.status()));
-            }
-
-            await page.waitForFunction(() => {
-              const loader = document.querySelector("#preloader");
-              return !loader || loader.classList.contains("is-hidden");
-            }, { timeout: 20000 });
-
-            await page.screenshot({
-              path: "mini-projects/043 - Piano/preview.png",
-              type: "png",
-              fullPage: false
-            });
-
-            const png = fs.readFileSync("mini-projects/043 - Piano/preview.png");
-            const width = png.readUInt32BE(16);
-            const height = png.readUInt32BE(20);
-            if (width !== 1200 || height !== 630) {
-              throw new Error(`Unexpected screenshot dimensions: ${width}x${height}`);
-            }
-            if (errors.length) {
-              throw new Error("Browser runtime errors: " + errors.join(" | "));
-            }
-
-            console.log(JSON.stringify({
-              pageStatus: response.status(),
-              screenshot: "mini-projects/043 - Piano/preview.png",
-              width,
-              height,
-              bytes: png.length,
-              runtimeErrors: errors
-            }, null, 2));
-
-            await browser.close();
-          })().catch(error => {
-            console.error(error);
-            process.exit(1);
-          });
-          NODE
-
-      - name: Commit generated screenshot to pilot branch
+      - name: Commit generated previews and metadata
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "mini-projects/043 - Piano/preview.png"
+          git add mini-projects
           if git diff --cached --quiet; then
-            echo "Screenshot is unchanged; no commit needed."
+            echo "No generated preview changes."
           else
-            git commit -m "Generate Piano link preview screenshot"
+            git commit -m "Generate Telegram previews for changed projects"
             git push origin "HEAD:${{ github.ref_name }}"
           fi
