@@ -28,11 +28,15 @@ function setMeta(html, attribute, key, content) {
   return pattern.test(html) ? html.replace(pattern, tag)
     : html.replace(/<\/head>/i, "  " + tag + "\n  </head>");
 }
-function setCanonical(html, url) {
-  const pattern = /<link\b(?=[^>]*\brel\s*=\s*['"]canonical['"])[^>]*>/i;
-  const tag = '<link rel="canonical" href="' + escapeHtml(url) + '" />';
-  return pattern.test(html) ? html.replace(pattern, tag)
-    : html.replace(/<\/head>/i, "  " + tag + "\n  </head>");
+function removeMeta(html, attribute, key) {
+  const pattern = new RegExp(
+    "<meta\\b(?=[^>]*\\b" + attribute + "\\s*=\\s*['\"]" +
+    escapeRegex(key) + "['\"])[^>]*>\\s*", "gi"
+  );
+  return html.replace(pattern, "");
+}
+function removeCanonical(html) {
+  return html.replace(/<link\b(?=[^>]*\brel\s*=\s*['"]canonical['"])[^>]*>\s*/gi, "");
 }
 function getTitle(html, folder) {
   const match = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
