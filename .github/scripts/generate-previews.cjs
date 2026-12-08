@@ -5,7 +5,6 @@ const { chromium } = require("playwright");
 
 const root = "mini-projects";
 const siteRoot = "https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/";
-const baseSha = process.env.BASE_SHA || "";
 const headSha = process.env.HEAD_SHA || "HEAD";
 
 function encodePath(value) {
@@ -28,11 +27,15 @@ function setMeta(html, attribute, key, content) {
   return pattern.test(html) ? html.replace(pattern, tag)
     : html.replace(/<\/head>/i, "  " + tag + "\n  </head>");
 }
-function setCanonical(html, url) {
-  const pattern = /<link\b(?=[^>]*\brel\s*=\s*['"]canonical['"])[^>]*>/i;
-  const tag = '<link rel="canonical" href="' + escapeHtml(url) + '" />';
-  return pattern.test(html) ? html.replace(pattern, tag)
-    : html.replace(/<\/head>/i, "  " + tag + "\n  </head>");
+function removeMeta(html, attribute, key) {
+  const pattern = new RegExp(
+    "<meta\\b(?=[^>]*\\b" + attribute + "\\s*=\\s*['\"]" +
+    escapeRegex(key) + "['\"])[^>]*>\\s*", "gi"
+  );
+  return html.replace(pattern, "");
+}
+function removeCanonical(html) {
+  return html.replace(/<link\b(?=[^>]*\brel\s*=\s*['"]canonical['"])[^>]*>\s*/gi, "");
 }
 function getTitle(html, folder) {
   const match = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
@@ -49,8 +52,11 @@ function getDescription(html, title) {
 function listProjects() {
   const entries = fs.readdirSync(root, { withFileTypes: true })
     .filter(entry => entry.isDirectory()).map(entry => path.join(root, entry.name));
-  if (!baseSha || /^0+$/.test(baseSha)) return entries;
-  const changed = execFileSync("git", ["diff", "--name-only", baseSha, headSha], { encoding: "utf8" })
+  const lastGeneratedSha = execFileSync("git", [
+    "log", "-1", "--format=%H", "--grep=Generate Telegram previews for changed projects"
+  ], { encoding: "utf8" }).trim();
+  if (!lastGeneratedSha) return entries;
+  const changed = execFileSync("git", ["diff", "--name-only", lastGeneratedSha, headSha], { encoding: "utf8" })
     .split(/\r?\n/).filter(file => file.startsWith(root + "/"));
   const folders = new Set(changed.map(file => file.split("/").slice(0, 2).join("/")));
   return entries.filter(folder => folders.has(folder));
@@ -84,20 +90,19 @@ async function main() {
         (isIndex ? "/" : "/" + encodeURIComponent(entry));
       const imageUrl = siteRoot + encodePath(path.relative(root, folder).split(path.sep).join("/")) + "/preview.png";
 
-      html = setCanonical(html, projectUrl);
+      html = removeCanonical(html);
+      for (const key of ["og:image:type", "og:image:width", "og:image:height"]) {
+        html = removeMeta(html, "property", key);
+      }
+      for (const key of ["twitter:card", "twitter:title", "twitter:description", "twitter:image"]) {
+        html = removeMeta(html, "name", key);
+      }
       html = setMeta(html, "name", "description", description);
       html = setMeta(html, "property", "og:type", "website");
       html = setMeta(html, "property", "og:title", title);
       html = setMeta(html, "property", "og:description", description);
       html = setMeta(html, "property", "og:url", projectUrl);
       html = setMeta(html, "property", "og:image", imageUrl);
-      html = setMeta(html, "property", "og:image:type", "image/png");
-      html = setMeta(html, "property", "og:image:width", "1200");
-      html = setMeta(html, "property", "og:image:height", "630");
-      html = setMeta(html, "name", "twitter:card", "summary_large_image");
-      html = setMeta(html, "name", "twitter:title", title);
-      html = setMeta(html, "name", "twitter:description", description);
-      html = setMeta(html, "name", "twitter:image", imageUrl);
       fs.writeFileSync(htmlPath, html);
 
       const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
