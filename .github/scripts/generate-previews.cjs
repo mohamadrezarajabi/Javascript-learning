@@ -84,20 +84,19 @@ async function main() {
         (isIndex ? "/" : "/" + encodeURIComponent(entry));
       const imageUrl = siteRoot + encodePath(path.relative(root, folder).split(path.sep).join("/")) + "/preview.png";
 
-      html = setCanonical(html, projectUrl);
+      html = removeCanonical(html);
+      for (const key of ["og:image:type", "og:image:width", "og:image:height"]) {
+        html = removeMeta(html, "property", key);
+      }
+      for (const key of ["twitter:card", "twitter:title", "twitter:description", "twitter:image"]) {
+        html = removeMeta(html, "name", key);
+      }
       html = setMeta(html, "name", "description", description);
       html = setMeta(html, "property", "og:type", "website");
       html = setMeta(html, "property", "og:title", title);
       html = setMeta(html, "property", "og:description", description);
       html = setMeta(html, "property", "og:url", projectUrl);
       html = setMeta(html, "property", "og:image", imageUrl);
-      html = setMeta(html, "property", "og:image:type", "image/png");
-      html = setMeta(html, "property", "og:image:width", "1200");
-      html = setMeta(html, "property", "og:image:height", "630");
-      html = setMeta(html, "name", "twitter:card", "summary_large_image");
-      html = setMeta(html, "name", "twitter:title", title);
-      html = setMeta(html, "name", "twitter:description", description);
-      html = setMeta(html, "name", "twitter:image", imageUrl);
       fs.writeFileSync(htmlPath, html);
 
       const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
