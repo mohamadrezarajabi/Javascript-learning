@@ -4,7 +4,7 @@ const { execFileSync } = require("node:child_process");
 const { chromium } = require("playwright");
 
 const root = "mini-projects";
-const siteRoot = "https://mohamadrezarajabi.github.io/Javascript-learning/";
+const siteRoot = "https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/";
 const baseSha = process.env.BASE_SHA || "";
 const headSha = process.env.HEAD_SHA || "HEAD";
 
