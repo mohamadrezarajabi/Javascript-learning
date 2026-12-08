@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="na">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Count words, characters, sentences and paragraphs as you type."
+    />
+    <title>043</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="preload"
+      as="image"
+      href="../../assets/images/Logo.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
+    <link rel="stylesheet" href="../../assets/style/common.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div
+      class="preloader"
+      id="preloader"
+      role="status"
+      aria-live="polite"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      "
+    >
+      <span class="visually-hidden">Loading</span>
+      <div
+        class="preloader__logo"
+        style="
+          display: grid;
+          width: min(clamp(180px, 26vw, 340px), 60vh);
+          max-width: calc(100vw - 48px);
+        "
+      >
+        <img
+          class="preloader__layer preloader__layer--m"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+        <img
+          class="preloader__layer preloader__layer--r"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+        <img
+          class="preloader__layer preloader__layer--shine"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          aria-hidden="true"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+      </div>
+    </div>
+
+    <div class="container wrap">
+
+      <header class="header">
+        <div class="brand">
+          <div class="piano-svg">
+            <svg viewBox="0 0 1024 1024" width="65" height="65">
+              <rect
+                x="170"
+                y="220"
+                width="684"
+                height="550"
+                rx="55"
+                fill="#9333ea"
+              />
+              <path
+                d="M170 275Q170 220 225 220H799Q854 220 854 275V360H170Z"
+                fill="#a855f7"
+              />
+              <rect
+                x="300"
+                y="220"
+                width="105"
+                height="330"
+                rx="12"
+                fill="#170d2e"
+              />
+              <rect
+                x="460"
+                y="220"
+                width="105"
+                height="330"
+                rx="12"
+                fill="#170d2e"
+              />
+              <rect
+                x="620"
+                y="220"
+                width="105"
+                height="330"
+                rx="12"
+                fill="#170d2e"
+              />
+            </svg>
+          </div>
+
+          <div class="brand-info">
+            <h1>Virtual <span>Piano</span></h1>
+            <p>Play • Learn • Enjoy</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="toolbar">
+          <div class="keyboard-info">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path
+                d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h.01M12 13h.01M16 13h.01M7 16h10"
+              />
+            </svg>
+            <span>Keyboard:</span>
+            <span class="keyboard-letters">Q W E R T Y U I O P</span>
+          </div>
+
+          <div class="volume-control">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <input class="volume-slider" type="range" min="0" max="100" value="70" />
+          </div>
+        </div>
+
+        <section class="piano-container">
+          <div class="piano">
+            <ul class="piano-keys">
+              <li class="white-key" data-key="a">A</li>
+              <li class="white-key" data-key="s">S</li>
+              <li class="white-key" data-key="d">D</li>
+              <li class="white-key" data-key="f">F</li>
+              <li class="white-key" data-key="g">G</li>
+              <li class="white-key" data-key="h">H</li>
+              <li class="white-key" data-key="j">J</li>
+              <li class="white-key" data-key="k">K</li>
+              <li class="white-key" data-key="l">L</li>
+              <li class="white-key" data-key=";">;</li>
+
+              <li class="black-key" data-key="w">W</li>
+              <li class="black-key" data-key="e">E</li>
+              <li class="black-key" data-key="t">T</li>
+              <li class="black-key" data-key="y">Y</li>
+              <li class="black-key" data-key="u">U</li>
+              <li class="black-key" data-key="o">O</li>
+              <li class="black-key" data-key="p">P</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+    <!-- MR Signature Footer -->
+    <footer class="mr-signature" dir="ltr" lang="en">
+      <div class="mr-signature__identity">
+        <img
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="29"
+          height="21"
+          class="mr-signature__badge"
+        />
+        <span class="mr-signature__text">
+          <span class="mr-signature__name">Mohamad Reza Rajabi</span>
+          <span class="mr-signature__role">— design &amp; development</span>
+        </span>
+      </div>
+      <div class="mr-signature__links">
+        <span class="mr-signature__year">© <span data-year></span></span>
+        <a
+          href="https://github.com/mohamadrezarajabi"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+      <script>
+        document
+          .querySelectorAll(".mr-signature [data-year]")
+          .forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+          });
+      </script>
+    </footer>
+
+    <script src="js/Project.js"></script>
+    <script src="../../assets/preloader/preloader.js" defer></script>
+  </body>
+</html>
