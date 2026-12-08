@@ -3,9 +3,7 @@ name: Automatic Telegram Link Previews
 on:
   push:
     branches:
-      - main
-      - feature/automatic-telegram-previews
-      - fix/telegram-preview-automation-tested
+      - "**"
     paths:
       - "mini-projects/**"
       - ".github/workflows/piano-preview-pilot.yml"
