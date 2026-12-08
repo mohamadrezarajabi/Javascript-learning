@@ -5,7 +5,6 @@ const { chromium } = require("playwright");
 
 const root = "mini-projects";
 const siteRoot = "https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/";
-const baseSha = process.env.BASE_SHA || "";
 const headSha = process.env.HEAD_SHA || "HEAD";
 
 function encodePath(value) {
@@ -53,8 +52,11 @@ function getDescription(html, title) {
 function listProjects() {
   const entries = fs.readdirSync(root, { withFileTypes: true })
     .filter(entry => entry.isDirectory()).map(entry => path.join(root, entry.name));
-  if (!baseSha || /^0+$/.test(baseSha)) return entries;
-  const changed = execFileSync("git", ["diff", "--name-only", baseSha, headSha], { encoding: "utf8" })
+  const lastGeneratedSha = execFileSync("git", [
+    "log", "-1", "--format=%H", "--grep=Generate Telegram previews for changed projects"
+  ], { encoding: "utf8" }).trim();
+  if (!lastGeneratedSha) return entries;
+  const changed = execFileSync("git", ["diff", "--name-only", lastGeneratedSha, headSha], { encoding: "utf8" })
     .split(/\r?\n/).filter(file => file.startsWith(root + "/"));
   const folders = new Set(changed.map(file => file.split("/").slice(0, 2).join("/")));
   return entries.filter(folder => folders.has(folder));
