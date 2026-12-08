@@ -3,23 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Play an interactive virtual piano directly in your browser. Use your keyboard or click the piano keys." />
-    <meta name="theme-color" content="#170d2e" />
-    <link rel="canonical" href="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/" />
+
+    <title>Virtual Piano</title>
+    <meta
+      name="description"
+      content="Play an interactive virtual piano in your browser."
+    />
+
+    <meta property="og:title" content="Virtual Piano" />
+    <meta
+      property="og:description"
+      content="Play an interactive virtual piano in your browser."
+    />
+
+    <meta property="og:image" content="preview.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Virtual Piano | Interactive Piano" />
-    <meta property="og:description" content="Play an interactive virtual piano directly in your browser. Use your keyboard or click the piano keys." />
-    <meta property="og:url" content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/" />
-    <meta property="og:image" content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/preview.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Virtual Piano | Interactive Piano" />
-    <meta name="twitter:description" content="Play an interactive virtual piano directly in your browser. Use your keyboard or click the piano keys." />
-    <meta name="twitter:image" content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/preview.png" />
-    <title>Virtual Piano | Interactive Piano</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,13 +26,6 @@
       rel="stylesheet"
     />
 
-    <link
-      rel="preload"
-      as="image"
-      href="../../assets/images/Logo.webp"
-      type="image/webp"
-      fetchpriority="high"
-    />
     <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
     <link rel="stylesheet" href="../../assets/style/common.css" />
     <link rel="stylesheet" href="css/style.css" />
@@ -117,7 +108,6 @@
     </div>
 
     <div class="container wrap">
-
       <header class="header">
         <div class="brand">
           <div class="piano-svg">
@@ -207,7 +197,13 @@
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
             </svg>
-            <input class="volume-slider" type="range" min="0" max="100" value="70" />
+            <input
+              class="volume-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+            />
           </div>
         </div>
 
@@ -281,4 +277,3 @@
     <script src="../../assets/preloader/preloader.js" defer></script>
   </body>
 </html>
-
