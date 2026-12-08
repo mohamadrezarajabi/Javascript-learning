@@ -50,7 +50,6 @@ jobs:
 
       - name: Generate Open Graph metadata and screenshots
         env:
-          BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
         run: node .github/scripts/generate-previews.cjs
 
