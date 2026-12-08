@@ -79,7 +79,7 @@ async function main() {
       const title = getTitle(html, path.basename(folder));
       const description = getDescription(html, title);
       const relativeEntry = path.relative(root, htmlPath).split(path.sep).join("/");
-      const isIndex = entry.toLowerCase() === "index.html";
+      const isIndex = entry === "index.html";
       const projectUrl = siteRoot + encodePath(path.relative(root, folder).split(path.sep).join("/")) +
         (isIndex ? "/" : "/" + encodeURIComponent(entry));
       const imageUrl = siteRoot + encodePath(path.relative(root, folder).split(path.sep).join("/")) + "/preview.png";
