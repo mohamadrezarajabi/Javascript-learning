@@ -1,0 +1,116 @@
+name: Telegram Link Previews
+
+# Generates preview.png + Open Graph/Twitter <head> metadata for every mini-project
+# that changed, commits the result back to the same branch (the existing GitHub Pages
+# branch deployment then publishes it) and, on main, verifies the published pages.
+# See .github/TELEGRAM_PREVIEWS.md
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "mini-projects/**"
+      - ".github/workflows/telegram-preview.yml"
+      - ".github/scripts/generate-previews.cjs"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "changed = projects changed since the last run, all = regenerate every project"
+        type: choice
+        options:
+          - changed
+          - all
+        default: changed
+
+permissions:
+  contents: write
+
+# A newer push supersedes a running one. Nothing is lost: the next run recomputes
+# its work from the last commit that was actually processed.
+concurrency:
+  group: telegram-previews-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  previews:
+    # The bot's own commits must never start another run.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SCOPE: ${{ github.event.inputs.scope }}
+      BEFORE_SHA: ${{ github.event.before }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: Checkout pushed revision
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Find projects that need previews
+        id: plan
+        run: node .github/scripts/generate-previews.cjs plan
+
+      - name: Install Playwright and Chromium
+        if: steps.plan.outputs.count != '0'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.52.0
+          npx playwright install --with-deps chromium
+
+      - name: Generate metadata and preview images
+        id: generate
+        if: steps.plan.outputs.count != '0'
+        run: node .github/scripts/generate-previews.cjs generate
+
+      - name: Commit and push generated files
+        id: publish
+        if: steps.plan.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PROCESSED_SHA="$(git rev-parse HEAD)"
+          git add -A -- mini-projects
+          if git diff --cached --quiet; then
+            echo "Generated files are already up to date."
+            exit 0
+          fi
+          {
+            echo "Generate Telegram previews for changed projects"
+            echo
+            git -c core.quotepath=off diff --cached --name-only -- mini-projects | cut -d/ -f2 | sort -u | sed 's/^/- /'
+            echo
+            echo "Processed-Up-To: ${PROCESSED_SHA}"
+          } > "$RUNNER_TEMP/commit-message.txt"
+          git commit -F "$RUNNER_TEMP/commit-message.txt"
+          for attempt in 1 2 3 4; do
+            if git push origin "HEAD:refs/heads/${BRANCH}"; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git fetch origin "${BRANCH}"
+            # If the branch moved and touched projects, a newer run owns this work.
+            if ! git diff --quiet "${PROCESSED_SHA}" "origin/${BRANCH}" -- mini-projects; then
+              echo "Branch has newer project changes; leaving them to the newer run."
+              exit 0
+            fi
+            git rebase "origin/${BRANCH}"
+            sleep $((attempt * 3))
+          done
+          echo "Could not push generated files." >&2
+          exit 1
+
+      - name: Verify published pages
+        if: steps.publish.outputs.pushed == 'true' && github.ref_name == github.event.repository.default_branch
+        run: node .github/scripts/generate-previews.cjs verify
+
+      - name: Fail if any project could not be processed
+        if: always() && steps.generate.outputs.failed != '' && steps.generate.outputs.failed != '0'
+        run: |
+          echo "${{ steps.generate.outputs.failed }} project(s) failed; see the annotations above." >&2
+          exit 1
