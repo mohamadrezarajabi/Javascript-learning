@@ -513,7 +513,14 @@ function planProjects(options) {
 
   const base = findBase();
   if (!base) return { folders: [], basis: "no comparison base found" };
-  const changed = (git(["diff", "--name-only", "--no-renames", "-z", base.sha, "HEAD", "--", PROJECTS_DIR]) || "")
+  // Files touched by people since the base; the generator's own commits are not "changes".
+  const changed = (
+    git([
+      "log", "-z", "--name-only", "--format=", "--no-renames",
+      `--grep=^${MARKER_TRAILER}: [0-9a-f]{40}$`, "-E", "--invert-grep",
+      `${base.sha}..HEAD`, "--", PROJECTS_DIR,
+    ]) || ""
+  )
     .split("\0")
     .filter(Boolean);
   const folders = new Set();
