@@ -1,3 +1,90 @@
+/* Layout */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-center {
+  display: grid;
+  place-items: center;
+}
+
+/* Alignment */
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Flex Direction */
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+/* Spacing */
+.gap-sm {
+  gap: 8px;
+}
+
+.gap-md {
+  gap: 16px;
+}
+
+.gap-lg {
+  gap: 24px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+/* Position */
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+/* Visibility */
+.hidden {
+  display: none;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -530,6 +617,9 @@
   pointer-events: auto;
   animation: toast-enter 0.25s ease both;
 }
+input.border-danger{
+  border: 1px solid var(--color-status-danger) !important;
+}
 
 .toast-success {
   border-inline-start: 4px solid var(--color-status-success);
@@ -827,7 +917,12 @@
 .skeleton::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, var(--color-bg-hover), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-bg-hover),
+    transparent
+  );
   content: "";
   animation: skeleton-loading 1.5s infinite;
 }

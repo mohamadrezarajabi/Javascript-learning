@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="light">
+<html lang="fa" dir="rtl" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,10 @@
     <title>NEXORA | Login</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./css/root.css" />
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/global.css" />
@@ -16,7 +19,210 @@
     <link rel="stylesheet" href="./css/pages/login.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
   </head>
-  <body >
+
+  <body class="login-page">
+    <main class="login-main">
+      <!-- Brand Panel -->
+      <aside class="brand-panel">
+        <div class="brand-intro">
+          <h2>همه کسب‌وکار شما، در یک پنل</h2>
+          <p>
+            مشتریان، سفارش‌ها، محصولات و محتوا را از یک جا مدیریت کنید و گزارش
+            لحظه‌ای بگیرید.
+          </p>
+        </div>
+
+        <div class="brand-preview">
+          <div class="stats-row">
+            <div class="preview-stat">
+              <span class="stat-icon stat-icon-orange">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="6" width="18" height="14" rx="2" />
+                  <path d="M3 9h18M16 14h.01" />
+                  <path d="M7 6V4h10v2" />
+                </svg>
+              </span>
+              <strong>۶۸ م</strong>
+              <span>درآمد این ماه</span>
+            </div>
+
+            <div class="preview-stat">
+              <span class="stat-icon stat-icon-green">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path
+                    d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"
+                  />
+                </svg>
+              </span>
+              <strong>۴۷</strong>
+              <span>سفارش‌های امروز</span>
+            </div>
+
+            <div class="preview-stat">
+              <span class="stat-icon stat-icon-purple">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path
+                    d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                  />
+                </svg>
+              </span>
+              <strong>۱٬۲۴۸</strong>
+              <span>مشتریان</span>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>روند فروش ۱۲ ماه اخیر</h3>
+
+            <svg
+              class="sales-chart"
+              viewBox="0 0 520 120"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label="نمودار نمونه روند افزایشی فروش"
+            >
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8169FF" stop-opacity=".42" />
+                  <stop offset="100%" stop-color="#8169FF" stop-opacity=".12" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 88 C35 72 45 64 82 68 S145 38 190 48 S250 88 300 61 S360 22 405 30 S470 8 520 10 V120 H0 Z"
+                fill="url(#chartFill)"
+              />
+              <path
+                d="M0 88 C35 72 45 64 82 68 S145 38 190 48 S250 88 300 61 S360 22 405 30 S470 8 520 10"
+                fill="none"
+                stroke="#A895FF"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <p class="brand-copyright">© ۱۴۰۵ NEXORA — همه حقوق محفوظ است</p>
+      </aside>
+
+      <!-- Login Side -->
+      <section class="login-side">
+        <form class="login-form" id="loginForm">
+          <div class="brand-logo">
+            <div class="brand-logo__text">
+              <h2>NEXORA</h2>
+              <p>سامانه مدیریت کسب‌وکار</p>
+            </div>
+            <img src="./assets/images/Geometric Navy Blue N Logo.png" class="brand-logo__icon"></span>
+          </div>
+
+          <div class="login-heading">
+            <h1>خوش آمدید</h1>
+            <p>برای ادامه، نام کاربری و رمز عبور خود را وارد کنید.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="username">نام کاربری</label>
+            <input
+              class="input login-input"
+              type="text"
+              id="username"
+              name="username"
+              placeholder="نام کاربری خود را وارد کنید"
+              autocomplete="username"
+              required
+              autofocus
+              maxlength="15"
+              minlength="4"
+            />
+            <p class="warning warning-Username"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">رمز عبور</label>
+            <input
+              class="input login-input"
+              type="password"
+              id="password"
+              name="password"
+              minlength="8"
+              placeholder="رمز عبور خود را وارد کنید"
+              autocomplete="current-password"
+              required
+            />
+            <p class="warning warning-password"></p>
+          </div>
+
+          <div class="login-options">
+            <a href="#" class="forgot-password" data-action="forgot-password">
+              رمز عبور را فراموش کرده‌اید؟
+            </a>
+
+            <label class="remember-option">
+              <input type="checkbox" name="remember" checked />
+              <span>مرا به خاطر بسپار</span>
+            </label>
+          </div>
+
+          <p class="login-error" id="loginError" role="alert"></p>
+
+          <button class="btn btn-primary login-submit" type="submit" disabled>
+            <span>ورود به پنل</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        </form>
+      </section>
+    </main>
+    
+    <div class="modal-login__overllay hidden">
+      <div class="modal-login">
+        <h2 class="status-login">ورود موفق امیز بود</h2>
+        <p class="status-transfer">در حال انتقال به داشبورد...</p>
+        <div class="status-user">
+          <div class="circle">
+            <span></span>
+          </div>
+          <h3 class="welcome-modal"><span class="name"></span>,خوش برگشتی!</h3>
+          <div class="progress-overllay">
+            <div class="progress-bar-modal"></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script src="js/storage.js" defer></script>
     <script src="js/theme.js" defer></script>
