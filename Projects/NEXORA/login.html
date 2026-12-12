@@ -3,21 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta name="description" content="ورود به سامانه مدیریت کسب‌وکار NEXORA" />
     <title>NEXORA | Login</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/root.css" />
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/global.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/pages/login.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
   </head>
-
   <body>
-    
-
-    <script src="js/validation.js"></script>
-    <script src="js/toast.js"></script>
-    <script src="js/pages/login.js"></script>
+    <main class="login-page">
+      <aside class="login-brand">
+        <div>
+          <h1>همه کسب‌وکار شما، در یک پنل</h1>
+          <p>مشتریان، سفارش‌ها، محصولات و محتوا را از یک جا مدیریت کنید و گزارش لحظه‌ای بگیرید.</p>
+        </div>
+        <div class="login-preview">
+          <div class="login-preview-card"><span>درآمد این ماه</span><strong>۶۸ م</strong></div>
+          <div class="login-preview-card"><span>سفارش‌های امروز</span><strong>۴۷</strong></div>
+          <div class="login-preview-card"><span>مشتریان</span><strong>۱٬۲۴۸</strong></div>
+          <div class="login-preview-chart"><span>روند فروش ۱۲ ماه اخیر</span></div>
+        </div>
+        <footer>© ۱۴۰۵ NEXORA — همه حقوق محفوظ است</footer>
+      </aside>
+      <section class="login-form-side">
+        <form class="login-form" id="loginForm" novalidate>
+          <div class="login-branding">
+            <div class="login-branding-mark">N</div>
+            <div><strong>NEXORA</strong><span>سامانه مدیریت کسب‌وکار</span></div>
+          </div>
+          <div class="login-heading">
+            <h2>خوش آمدید</h2>
+            <p>برای ادامه، نام کاربری و رمز عبور خود را وارد کنید.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="username">نام کاربری</label>
+            <input class="input" id="username" name="username" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">رمز عبور</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <p class="login-error" id="loginError" role="alert"></p>
+          <div class="login-form-options">
+            <a href="#" data-action="forgot-password">رمز عبور را فراموش کرده‌اید؟</a>
+            <label class="checkbox"><input type="checkbox" name="remember" /> مرا به خاطر بسپار</label>
+          </div>
+          <button class="btn btn-primary login-submit" type="submit">ورود به پنل</button>
+        </form>
+      </section>
+    </main>
+    <script src="js/storage.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/toast.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/pages/login.js" defer></script>
   </body>
 </html>
