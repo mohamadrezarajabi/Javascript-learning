@@ -1,0 +1,97 @@
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.container,
+.wrapper,
+main,
+section {
+  min-width: 0;
+}
+
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+  .page-content,
+  .page-header,
+  .content-grid,
+  .stats-grid,
+  .dashboard-grid {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .content-grid,
+  .stats-grid,
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .page-header,
+  .toolbar,
+  .card-header {
+    flex-wrap: wrap;
+  }
+
+  .modal-overlay {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .content-grid,
+  .stats-grid,
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-title {
+    font-size: var(--font-size-section-title);
+    line-height: var(--line-height-section-title);
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  .toast-container {
+    top: 12px;
+    inset-inline: 12px;
+    width: auto;
+  }
+}

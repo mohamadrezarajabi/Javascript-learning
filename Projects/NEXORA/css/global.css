@@ -1,12 +1,11 @@
 body {
+  min-height: 100vh;
   font-family: var(--font-family);
-  font-size: var(--font-body);
-  background: var(--bg-canvas);
-  color: var(--text-primary);
+  font-size: var(--font-size-body);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
   direction: rtl;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 button,
@@ -21,6 +20,6 @@ button {
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--accent-primary);
+  background: var(--color-accent-primary-soft);
+  color: var(--color-accent-primary);
 }
