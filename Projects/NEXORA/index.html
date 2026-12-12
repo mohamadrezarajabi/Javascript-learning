@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>NEXORA | Business Management Dashboard</title>
+
+    <meta
+      name="description"
+      content="NEXORA is a modern business management dashboard."
+    />
+
+    <meta
+      property="og:title"
+      content="NEXORA | Business Management Dashboard"
+    />
+    <meta
+      property="og:description"
+      content="A modern business management dashboard for managing your business."
+    />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="NEXORA | Business Management Dashboard"
+    />
+    <meta
+      name="twitter:description"
+      content="A modern business management dashboard."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preloader & Common Styles -->
+    <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
+
+    <link rel="stylesheet" href="../../assets/style/normalize.css" />
+
+    <!-- NEXORA Styles -->
+    <link rel="stylesheet" href="css/root.css" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <div
+      class="preloader"
+      id="preloader"
+      role="status"
+      aria-live="polite"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      "
+    >
+      <span class="visually-hidden">Loading</span>
+
+      <div
+        class="preloader__logo"
+        style="
+          display: grid;
+          width: min(clamp(180px, 26vw, 340px), 60vh);
+          max-width: calc(100vw - 48px);
+        "
+      >
+        <img
+          class="preloader__layer preloader__layer--m"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+
+        <img
+          class="preloader__layer preloader__layer--r"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+
+        <img
+          class="preloader__layer preloader__layer--shine"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          decoding="async"
+          aria-hidden="true"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+      </div>
+    </div>
+
+    <main class="container table"></main>
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/toast.js" defer></script>
+    <script src="js/dropdown.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/pages/dashboard.js" defer></script>
+
+    <script src="../../assets/preloader/preloader.js" defer></script>
+  </body>
+</html>

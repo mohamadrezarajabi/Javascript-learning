@@ -1,0 +1,240 @@
+:root {
+  /* ========================================
+     TYPOGRAPHY
+  ======================================== */
+
+  --font-family: "Vazirmatn", sans-serif;
+  --font-primary: "Vazirmatn", sans-serif;
+  --font-secondary: "Inter", sans-serif;
+
+  /* Font Sizes */
+  --font-size-display: 28px;
+  --font-size-page-title: 22px;
+  --font-size-section-title: 16px;
+  --font-size-stat: 26px;
+  --font-size-stat-value: 26px;
+  --font-size-body: 14px;
+  --font-size-table: 13px;
+  --font-size-label: 13px;
+  --font-size-caption: 12px;
+  --font-size-overline: 11px;
+  --font-size-button: 14px;
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Line Heights */
+  --line-height-display: 42px;
+  --line-height-page-title: 34px;
+  --line-height-section-title: 26px;
+  --line-height-stat: 38px;
+  --line-height-stat-value: 38px;
+  --line-height-body: 24px;
+  --line-height-table: 22px;
+  --line-height-label: 20px;
+  --line-height-caption: 20px;
+  --line-height-overline: 16px;
+  --line-height-button: 22px;
+
+  /* ========================================
+     BACKGROUND — LIGHT
+  ======================================== */
+
+  --color-bg-canvas: #f5f4fb;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f8f7fd;
+  --color-bg-hover: #f1effa;
+
+  --color-bg-sidebar: #12163a;
+  --color-bg-sidebar-hover: #1e2352;
+  --color-bg-sidebar-active: #6a4cf5;
+
+  --color-bg-overlay: rgba(14, 18, 48, 0.45);
+
+  /* ========================================
+     TEXT — LIGHT
+  ======================================== */
+
+  --color-text-primary: #171a35;
+  --color-text-secondary: #646a88;
+  --color-text-tertiary: #9a9eb8;
+  --color-text-on-accent: #ffffff;
+
+  --color-text-sidebar: #c9cce8;
+  --color-text-sidebar-muted: #7d82ae;
+
+  /* ========================================
+     BORDER — LIGHT
+  ======================================== */
+
+  --color-border-default: #e9e7f3;
+  --color-border-strong: #d8d5e8;
+
+  /* ========================================
+     PRIMARY ACCENT — LIGHT
+  ======================================== */
+
+  --color-accent-primary: #6a4cf5;
+  --color-accent-primary-hover: #5a3ce6;
+  --color-accent-primary-soft: #efeaff;
+
+  /* ========================================
+     BLUE — LIGHT
+  ======================================== */
+
+  --color-accent-blue: #2f7bf5;
+  --color-accent-blue-soft: #e6f0ff;
+
+  /* ========================================
+     STATUS — LIGHT
+  ======================================== */
+
+  --color-status-success: #13a065;
+  --color-status-success-soft: #e3f7ee;
+
+  --color-status-warning: #e5851a;
+  --color-status-warning-soft: #fff1e0;
+
+  --color-status-danger: #e5484d;
+  --color-status-danger-soft: #fdecec;
+
+  /* ========================================
+     STAT CARDS — LIGHT
+  ======================================== */
+
+  --color-card-purple: #6a4cf5;
+  --color-card-green: #12a36c;
+  --color-card-orange: #f08a28;
+  --color-card-blue: #2f7bf5;
+
+  /* ========================================
+     CHART & FOCUS — LIGHT
+  ======================================== */
+
+  --color-chart-grid: #eeecf6;
+  --color-focus-ring: rgba(106, 76, 245, 0.22);
+
+  /* ========================================
+     SPACING
+  ======================================== */
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+
+  /* ========================================
+     BORDER RADIUS
+  ======================================== */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* ========================================
+     SHADOWS
+  ======================================== */
+
+  --shadow-card:
+    0 1px 2px rgba(20, 23, 64, 0.04), 0 4px 14px rgba(20, 23, 64, 0.05);
+
+  --shadow-popover:
+    0 4px 10px rgba(20, 23, 64, 0.06), 0 16px 36px rgba(20, 23, 64, 0.12);
+
+  --shadow-modal:
+    0 8px 20px rgba(20, 23, 64, 0.08), 0 28px 64px rgba(20, 23, 64, 0.2);
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+[data-theme="dark"] {
+  /* ========================================
+     BACKGROUND — DARK
+  ======================================== */
+
+  --color-bg-canvas: #0b0e1f;
+  --color-bg-surface: #141831;
+  --color-bg-subtle: #1a1f3c;
+  --color-bg-hover: #20264a;
+
+  --color-bg-sidebar: #080a18;
+  --color-bg-sidebar-hover: #151938;
+  --color-bg-sidebar-active: #7b61ff;
+
+  --color-bg-overlay: rgba(0, 0, 0, 0.6);
+
+  /* ========================================
+     TEXT — DARK
+  ======================================== */
+
+  --color-text-primary: #eceef8;
+  --color-text-secondary: #a3a7c7;
+  --color-text-tertiary: #6c7194;
+  --color-text-on-accent: #ffffff;
+
+  --color-text-sidebar: #b4b8da;
+  --color-text-sidebar-muted: #5f6490;
+
+  /* ========================================
+     BORDER — DARK
+  ======================================== */
+
+  --color-border-default: #262b4f;
+  --color-border-strong: #353b66;
+
+  /* ========================================
+     PRIMARY ACCENT — DARK
+  ======================================== */
+
+  --color-accent-primary: #8169ff;
+  --color-accent-primary-hover: #9580ff;
+  --color-accent-primary-soft: rgba(129, 105, 255, 0.16);
+
+  /* ========================================
+     BLUE — DARK
+  ======================================== */
+
+  --color-accent-blue: #4c8dff;
+  --color-accent-blue-soft: rgba(76, 141, 255, 0.16);
+
+  /* ========================================
+     STATUS — DARK
+  ======================================== */
+
+  --color-status-success: #2cc785;
+  --color-status-success-soft: rgba(44, 199, 133, 0.15);
+
+  --color-status-warning: #f5a143;
+  --color-status-warning-soft: rgba(245, 161, 67, 0.15);
+
+  --color-status-danger: #ff6369;
+  --color-status-danger-soft: rgba(255, 99, 105, 0.15);
+
+  /* ========================================
+     STAT CARDS — DARK
+  ======================================== */
+
+  --color-card-purple: #5b43d6;
+  --color-card-green: #11865a;
+  --color-card-orange: #d3731b;
+  --color-card-blue: #2a63cf;
+
+  /* ========================================
+     CHART & FOCUS — DARK
+  ======================================== */
+
+  --color-chart-grid: #222747;
+  --color-focus-ring: rgba(129, 105, 255, 0.35);
+}

@@ -1,0 +1,26 @@
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-body);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  direction: rtl;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
