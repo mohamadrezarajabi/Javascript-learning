@@ -9,7 +9,8 @@
 .login-main {
   display: flex;
   flex-direction: row;
-  width: 1400px;
+  width: 100%;
+  max-width: 1400px;
   min-height: 100vh;
   padding: 24px;
   direction: ltr;
@@ -349,7 +350,7 @@
   width: 100%;
   min-height: 50px;
   border-radius: 10px;
-  transition: var(--transition-slow);
+  transition: transform 0.2s ease;
 }
 
 .login-submit:active {
