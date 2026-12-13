@@ -151,7 +151,7 @@ loginForm.addEventListener("submit", function (event) {
       clearInterval(interval);
 
       if (userName) {
-        location.href = "index.html";
+        location.href = "./pages/dashboard.html";
       } else {
         modal.classList.add("hidden");
 
