@@ -108,6 +108,7 @@ body {
   box-shadow: 0 0 10px var(--color-accent-primary);
   color: #fff;
   border-radius: var(--radius-sm);
+  border: none;
 }
 
 .sidebar-link svg path {

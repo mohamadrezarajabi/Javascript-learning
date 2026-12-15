@@ -1,14 +1,18 @@
-const sidebarToggle = document.querySelector("#sidebar-toggle");
-const sidebar = document.querySelector(".sidebar");
+export function initSidebar() {
+  const sidebar = document.querySelector("#sidebar");
+  const sidebarToggle = document.querySelector("#sidebar-toggle");
 
-let statusToggle = "open";
+  sidebarToggle.addEventListener("click", function () {
+    sidebar.classList.toggle("collapsed");
+  });
 
-sidebarToggle.addEventListener("click", function () {
-  if (statusToggle === "open") {
-    sidebar.classList.add("collapsed");
-    statusToggle = "closed";
-  } else {
-    sidebar.classList.remove("collapsed");
-    statusToggle = "open";
-  }
-});
+  const currentPage = location.pathname.split("/").pop().replace(".html", "");
+
+  const sidebarLinks = sidebar.querySelectorAll(".sidebar-link");
+
+  sidebarLinks.forEach((link) => {
+    if (link.dataset.page === currentPage) {
+      link.classList.add("select");
+    }
+  });
+}
