@@ -1,0 +1,134 @@
+body {
+  background-color: #5f5f5f;
+  --color-accent: #fff;
+  font-family: "Vazirmatn";
+}
+
+.page {
+  flex: 1 0 auto;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: #1e1e2e;
+  color: #fff;
+  font-family: sans-serif;
+  text-align: center;
+}
+.event-demo {
+  direction: rtl;
+  color: #cdd6f4;
+  font-family: "Vazirmatn", sans-serif;
+  text-align: right;
+  width: 100%;
+}
+
+.event-demo h1 {
+  color: #fff;
+  font-size: clamp(22px, 4vw, 30px);
+  margin-bottom: 8px;
+}
+
+.event-demo > p {
+  color: #a6adc8;
+  margin-bottom: 30px;
+}
+
+.event-demo .demo-card {
+  background: linear-gradient(145deg, #242438, #1e1e2e);
+  border: 1px solid #383850;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 20px 0;
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.event-demo .demo-card:hover {
+  border-color: #89b4fa;
+  transform: translateY(-3px);
+}
+
+.event-demo h2 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+
+.event-demo .demo-card p {
+  color: #a6adc8;
+  line-height: 1.9;
+}
+
+.event-demo button {
+  background: #89b4fa;
+  color: #171725;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 24px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.event-demo button:hover:not(:disabled) {
+  background: #b4d0ff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px #89b4fa30;
+}
+
+.event-demo button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.event-demo button:disabled {
+  background: #45455b;
+  color: #9292a8;
+  cursor: not-allowed;
+}
+
+.event-demo #remove-result,
+.event-demo #once-result,
+.event-demo #score {
+  background: #181825;
+  border: 1px solid #313244;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.event-demo #timer {
+  color: #a6e3a1;
+  font-size: 42px;
+  font-weight: 800;
+  margin: 15px 0;
+  direction: ltr;
+  text-align: center;
+}
+
+.event-demo .demo-card:last-child {
+  text-align: center;
+  border-color: #45456b;
+  background: linear-gradient(145deg, #292943, #1e1e2e);
+}
+
+@media (max-width: 600px) {
+  .event-demo .demo-card {
+    padding: 17px;
+    margin: 15px 0;
+  }
+
+  .event-demo h2 {
+    font-size: 17px;
+  }
+
+  .event-demo button {
+    width: 100%;
+  }
+}
