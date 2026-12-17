@@ -121,3 +121,9 @@
 .management-header .header-search i,.management-header .header-icon i{width:18px;height:18px;stroke-width:1.7}
 
 .media-preview>svg{width:48px;height:48px;stroke:currentColor;stroke-width:1.5}.media-thumb>svg{width:28px;height:28px;stroke:currentColor;stroke-width:1.5}.upload-zone>span svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8}
+
+.button svg,.button i{width:16px;height:16px;stroke:currentColor;stroke-width:1.8}
+.media-view-toggle{display:flex;gap:4px;padding:3px;border:1px solid var(--color-border-default);border-radius:8px;background:var(--color-bg-subtle)}
+.media-view-toggle button{display:grid;width:30px;height:30px;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--color-text-secondary)}
+.media-view-toggle button.active{background:var(--color-accent-primary);color:#fff}
+.media-view-toggle svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8}
