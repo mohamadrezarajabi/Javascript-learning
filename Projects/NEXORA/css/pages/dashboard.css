@@ -427,3 +427,30 @@
   .welcome-actions { flex-direction: column; }
   .outline-button { width: 100%; }
 }
+
+.mobile-menu-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+}
+
+.mobile-menu-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: grid;
+  }
+}
