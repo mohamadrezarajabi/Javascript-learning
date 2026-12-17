@@ -124,8 +124,13 @@ iframe {
     padding: 12px 0;
   }
 
-  .sidebar .sidebar-profile-avatar {
+  .sidebar .sidebar-profile-avatar,
+  .sidebar.collapsed .sidebar-profile-avatar {
     display: flex;
+  }
+
+  .sidebar.collapsed .sidebar-profile-logout {
+    display: none;
   }
 
   .sidebar .sidebar-toggle,
