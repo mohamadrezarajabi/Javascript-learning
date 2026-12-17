@@ -5,7 +5,7 @@
 .management-header .header-page h1{font-size:18px;font-weight:700;line-height:1.5}
 .management-header .header-page span,.management-header .header-user span{color:var(--color-text-tertiary);font-size:11px}
 .management-header .header-search{display:flex;align-items:center;gap:8px;width:min(390px,40%);height:40px;margin-inline:auto;padding:0 12px;border:1px solid var(--color-border-default);border-radius:10px;background:var(--color-bg-subtle);color:var(--color-text-tertiary)}
-.management-header .header-search svg,.management-header .header-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.management-header .header-search svg,.management-header .header-icon svg,.management-header .header-search i,.management-header .header-icon i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .management-header .header-search input{width:100%;border:0;outline:0;background:transparent;color:var(--color-text-primary);font:inherit;font-size:12px}
 .management-header .header-actions,.management-header .header-user{display:flex;align-items:center}
 .management-header .header-actions{gap:12px}.management-header .header-user{gap:10px}
@@ -25,7 +25,7 @@
 .management-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .management-stat{display:flex;align-items:center;gap:12px;min-height:80px;padding:14px 16px;border:1px solid var(--color-border-default);border-radius:13px;background:var(--color-bg-surface);box-shadow:var(--shadow-card)}
 .management-stat-icon{display:grid;width:42px;height:42px;flex-shrink:0;place-items:center;border-radius:11px}
-.management-stat-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.management-stat-icon svg,.management-stat-icon i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .management-stat-icon.purple{background:var(--color-accent-primary-soft);color:var(--color-accent-primary)}
 .management-stat-icon.green{background:var(--color-status-success-soft);color:var(--color-status-success)}
 .management-stat-icon.blue{background:var(--color-accent-blue-soft);color:var(--color-accent-blue)}
@@ -110,3 +110,7 @@
 
 .order-customer{display:block;margin-top:3px;color:var(--color-text-tertiary);font-size:9px;font-weight:400}
 .page-orders .data-table td:first-child{min-width:135px}
+
+.management-header .header-user{display:none}
+.management-stat-icon i{width:20px;height:20px;stroke-width:1.8}
+.management-header .header-search i,.management-header .header-icon i{width:18px;height:18px;stroke-width:1.7}
