@@ -453,7 +453,7 @@
   stroke-linecap: round;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   .mobile-menu-toggle {
     display: grid;
   }
