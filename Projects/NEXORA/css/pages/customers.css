@@ -1,1 +1,44 @@
 .page-customers .data-table td:nth-child(3){font-family:var(--font-secondary);font-size:10px}.page-customers .data-table td:first-child strong{font-size:11px}
+.mobile-page-actions{display:none}
+.page-customers .row-actions{gap:10px}
+.page-customers .row-actions button{display:grid;place-items:center}
+.page-customers .row-actions svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8}
+@media(max-width:600px){
+  .page-customers .page-heading .page-actions{display:none}
+  .page-customers .management-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .page-customers .management-stat{min-height:42px;justify-content:center;padding:7px 5px;border-radius:24px;box-shadow:none}
+  .page-customers .management-stat-icon{display:none}
+  .page-customers .management-stat div{align-items:center;gap:0}
+  .page-customers .management-stat div span{font-size:8px;white-space:nowrap}
+  .page-customers .management-stat strong{font-size:12px}
+  .page-customers .management-stat:nth-child(1){grid-column:1/-1;order:4}
+  .page-customers .management-stat:nth-child(2){order:1}
+  .page-customers .management-stat:nth-child(3){order:2}
+  .page-customers .management-stat:nth-child(4){order:3}
+  .page-customers .filter-select{display:none}
+  .page-customers .filter-icon{display:grid;place-items:center;flex-shrink:0}
+  .page-customers .filter-search{flex:1;min-width:0}
+  .page-customers .data-table-wrap{overflow:visible;border:0;background:transparent;box-shadow:none}
+  .page-customers .data-table{display:block;min-width:0;white-space:normal}
+  .page-customers .data-table thead{display:none}
+  .page-customers .data-table tbody{display:grid;gap:12px}
+  .page-customers .data-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"customer actions" "email actions" "phone status" "date status";gap:5px 12px;padding:14px;border:1px solid var(--color-border-default);border-radius:13px;background:var(--color-bg-surface);box-shadow:var(--shadow-card)}
+  .page-customers .data-table tbody tr:nth-child(n+6){display:none}
+  .page-customers .data-table td{display:block;height:auto;padding:0;border:0;font-size:10px}
+  .page-customers .data-table td:nth-child(1){grid-area:customer}
+  .page-customers .data-table td:nth-child(2){grid-area:phone;color:var(--color-text-primary)}
+  .page-customers .data-table td:nth-child(2)::before{content:"تلفن";display:block;margin-bottom:3px;color:var(--color-text-tertiary);font-size:9px}
+  .page-customers .data-table td:nth-child(3){grid-area:email;direction:ltr;text-align:right;font-size:9px}
+  .page-customers .data-table td:nth-child(4){grid-area:date;color:var(--color-text-primary)}
+  .page-customers .data-table td:nth-child(4)::before{content:"عضویت";display:block;margin-bottom:3px;color:var(--color-text-tertiary);font-size:9px}
+  .page-customers .data-table td:nth-child(5){grid-area:status;align-self:center}
+  .page-customers .data-table td:nth-child(6){grid-area:actions;align-self:start}
+  .page-customers .row-actions{justify-content:flex-end}
+  .page-customers .row-actions button{width:28px;height:28px}
+  .page-customers .row-actions button[aria-label="ویرایش"]{display:none}
+  .page-customers .table-footer{justify-content:center;min-height:42px;padding:8px 0}
+  .page-customers .table-footer span,.page-customers .pagination{display:none}
+  .page-customers .table-footer::before{content:"نمایش موارد بیشتر";display:block;width:100%;padding:10px;border:1px solid var(--color-border-default);border-radius:10px;background:var(--color-bg-surface);color:var(--color-text-primary);text-align:center;font-size:11px}
+  .mobile-page-actions{display:block;margin-top:8px}
+  .mobile-page-actions .button{width:100%;min-height:44px;border-radius:24px}
+}
