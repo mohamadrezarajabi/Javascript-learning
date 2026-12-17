@@ -114,3 +114,5 @@
 .management-header .header-user{display:none}
 .management-stat-icon i{width:20px;height:20px;stroke-width:1.8}
 .management-header .header-search i,.management-header .header-icon i{width:18px;height:18px;stroke-width:1.7}
+
+.media-preview>svg{width:48px;height:48px;stroke:currentColor;stroke-width:1.5}.media-thumb>svg{width:28px;height:28px;stroke:currentColor;stroke-width:1.5}.upload-zone>span svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8}
