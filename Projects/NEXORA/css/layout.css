@@ -63,16 +63,7 @@ iframe {
   .container {
     padding-inline: 20px;
   }
-}
 
-@media (max-width: 480px) {
-  .container {
-    padding-inline: 16px;
-  }
-}
-
-
-@media (max-width: 768px) {
   .main-wrapper,
   .sidebar.collapsed + .main-wrapper {
     width: 100%;
@@ -92,7 +83,7 @@ iframe {
     transform: translateX(0);
   }
 
-  .sidebar-toggle {
+  .sidebar .sidebar-toggle {
     display: none;
   }
 
@@ -106,5 +97,11 @@ iframe {
 
   .sidebar-backdrop.is-visible {
     display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-inline: 16px;
   }
 }
