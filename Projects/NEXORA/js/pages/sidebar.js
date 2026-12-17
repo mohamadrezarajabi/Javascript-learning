@@ -18,6 +18,7 @@ export function initSidebar() {
 
     mobileMenuToggle.addEventListener("click", function () {
       const isOpen = sidebar.classList.toggle("mobile-open");
+      if (isOpen) sidebar.classList.remove("collapsed");
       sidebarBackdrop.classList.toggle("is-visible", isOpen);
       mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
       mobileMenuToggle.setAttribute("aria-label", isOpen ? "بستن منو" : "باز کردن منو");
