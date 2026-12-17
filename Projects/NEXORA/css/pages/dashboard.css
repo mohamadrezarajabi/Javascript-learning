@@ -38,7 +38,10 @@
 }
 .header-search svg,
 .header-icon svg,
-.outline-button svg {
+.outline-button svg,
+.header-search i,
+.header-icon i,
+.outline-button i {
   width: 18px;
   height: 18px;
   fill: none;
@@ -192,7 +195,8 @@
   border-radius: 9px;
   background: rgb(255 255 255 / 15%);
 }
-.stat-icon svg {
+.stat-icon svg,
+.stat-icon i {
   width: 17px;
   height: 17px;
   fill: none;
