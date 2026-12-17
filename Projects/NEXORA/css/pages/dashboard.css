@@ -89,12 +89,17 @@
   display: grid;
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   place-items: center;
-  border: 1px solid var(--color-border-default);
+  padding: 0;
+  border: 0;
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background: transparent;
   color: var(--color-text-secondary);
 }
+.header-icon > svg { display: block; width: 36px; height: 36px; }
+.notification-dot { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border: 1px solid var(--color-bg-surface); border-radius: 50%; background: var(--color-status-danger); }
+.header-avatar { display: grid; width: 36px; height: 36px; flex-shrink: 0; place-items: center; border: 1px solid var(--color-border-default); border-radius: 50%; background: var(--color-accent-primary-soft); color: var(--color-accent-primary); font-size: 12px; font-weight: 700; }
 .header-icon i {
   position: absolute;
   top: 7px;
