@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Google Images</title>
+    <meta
+      name="description"
+      content="Play an interactive virtual piano in your browser."
+    />
+
+    <meta property="og:title" content="Virtual Piano" />
+    <meta
+      property="og:description"
+      content="Play an interactive virtual piano in your browser."
+    />
+
+    <meta
+      property="og:image"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/preview.png"
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
+    <link rel="stylesheet" href="../../assets/style/common.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="canonical"
+      href="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/"
+    />
+    <meta
+      property="og:url"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Virtual Piano" />
+    <meta
+      name="twitter:description"
+      content="Play an interactive virtual piano in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/preview.png"
+    />
+  </head>
+
+  <body>
+    <div
+      class="preloader"
+      id="preloader"
+      role="status"
+      aria-live="polite"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      "
+    >
+      <span class="visually-hidden">Loading</span>
+      <div
+        class="preloader__logo"
+        style="
+          display: grid;
+          width: min(clamp(180px, 26vw, 340px), 60vh);
+          max-width: calc(100vw - 48px);
+        "
+      >
+        <img
+          class="preloader__layer preloader__layer--m"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+        <img
+          class="preloader__layer preloader__layer--r"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+        <img
+          class="preloader__layer preloader__layer--shine"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          aria-hidden="true"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+      </div>
+    </div>
+
+    <div class="container wrap">
+      <header class="header images">
+        <a href="index.html">Google Search</a>
+        <a href="advanced.html">Advanced</a>
+      </header>
+      <main class="main">
+        <div class="container">
+          <div class="logo google-imges">
+            <img
+              class="google-img"
+              src="./images/Google.webp"
+              width="350"
+              alt="Google"
+            />
+          </div>
+          <form action="https://www.google.com/search" method="get">
+            <div class="formInput">
+              <input
+                type="search"
+                class="searchInput"
+                name="q"
+                placeholder="Search Images"
+              />
+              <input type="hidden" name="tbm" value="isch" />
+
+              <button type="submit" class="img-svg">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-search preview-icon"
+                >
+                  <path d="m21 21-4.34-4.34" />
+                  <circle cx="11" cy="11" r="8" />
+                </svg>
+              </button>
+            </div>
+            <p class="text">Search for image on the web</p>
+          </form>
+        </div>
+      </main>
+      <footer class="footer">
+        <div class="footer-left">
+          <a
+            href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=webhp&cd=&cad=rja&uact=8&ved=0ahUKEwitz_Odn4KXAxXNm_0HHVaHO3wQkNQCCCE&url=https%3A%2F%2Fabout.google%2F%3Futm_source%3Dgoogle-IR%26utm_medium%3Dreferral%26utm_campaign%3Dhp-footer%26fg%3D1&usg=AOvVaw0q_PXI6eGyBBrJyfXyszWX&opi=89978449"
+            >About</a
+          >
+          <a
+            href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=webhp&cd=&cad=rja&uact=8&ved=0ahUKEwitz_Odn4KXAxXNm_0HHVaHO3wQkdQCCCI&url=https%3A%2F%2Fwww.google.com%2Fintl%2Fen_ir%2Fads%2F%3Fsubid%3Dww-ww-et-g-awa-a-g_hpafoot1_1!o2%26utm_source%3Dgoogle.com%26utm_medium%3Dreferral%26utm_campaign%3Dgoogle_hpafooter%26fg%3D1&usg=AOvVaw1A0UCl05KEBCta9mEnYvU_&opi=89978449"
+            >Advertising</a
+          >
+          <a
+            href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=webhp&cd=&cad=rja&uact=8&ved=0ahUKEwitz_Odn4KXAxXNm_0HHVaHO3wQktQCCCM&url=https%3A%2F%2Fwww.google.com%2Fservices%2F%3Fsubid%3Dww-ww-et-g-awa-a-g_hpbfoot1_1!o2%26utm_source%3Dgoogle.com%26utm_medium%3Dreferral%26utm_campaign%3Dgoogle_hpbfooter%26fg%3D1&usg=AOvVaw2SJ4zwRVXKyZr53qG9dm4K&opi=89978449"
+            >Business</a
+          >
+          <a href="https://google.com/search/howsearchworks/?fg=1"
+            >How Search works</a
+          >
+        </div>
+        <div class="footer-right">
+          <a
+            href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=webhp&cd=&cad=rja&uact=8&ved=0ahUKEwitz_Odn4KXAxXNm_0HHVaHO3wQ8awCCCQ&url=https%3A%2F%2Fpolicies.google.com%2Fprivacy%3Fhl%3Den-IR%26fg%3D1&usg=AOvVaw1yItUcm1Ln2aK3x13VCL20&opi=89978449"
+            >Privacy</a
+          >
+          <a
+            href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=webhp&cd=&cad=rja&uact=8&ved=0ahUKEwitz_Odn4KXAxXNm_0HHVaHO3wQ8qwCCCU&url=https%3A%2F%2Fpolicies.google.com%2Fterms%3Fhl%3Den-IR%26fg%3D1&usg=AOvVaw3HU2nWvmhXOVdDc6z80j4N&opi=89978449"
+            >Terms</a
+          >
+          <a
+            href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=webhp&cd=&cad=rja&uact=8&ved=0ahUKEwjExPHOn4KXAxVIgf0HHel1Gv8Qs4gOCCg&url=https%3A%2F%2Fwww.google.com%2Fpreferences%3Fhl%3Den-IR%26fg%3D1&usg=AOvVaw1vV-Lt6N1dcuVn7ChhD0uI&opi=89978449"
+            >Settings</a
+          >
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/Project.js"></script>
+    <script src="../../assets/preloader/preloader.js" defer></script>
+  </body>
+</html>

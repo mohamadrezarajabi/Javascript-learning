@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Google Advanced Search</title>
+    <meta
+      name="description"
+      content="Play an interactive virtual piano in your browser."
+    />
+
+    <meta property="og:title" content="Virtual Piano" />
+    <meta
+      property="og:description"
+      content="Play an interactive virtual piano in your browser."
+    />
+
+    <meta
+      property="og:image"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/preview.png"
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
+    <link rel="stylesheet" href="../../assets/style/common.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="canonical"
+      href="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/"
+    />
+    <meta
+      property="og:url"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Virtual Piano" />
+    <meta
+      name="twitter:description"
+      content="Play an interactive virtual piano in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/043%20-%20Piano/preview.png"
+    />
+  </head>
+
+  <body class="body-adv">
+    <div
+      class="preloader"
+      id="preloader"
+      role="status"
+      aria-live="polite"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      "
+    >
+      <span class="visually-hidden">Loading</span>
+      <div
+        class="preloader__logo"
+        style="
+          display: grid;
+          width: min(clamp(180px, 26vw, 340px), 60vh);
+          max-width: calc(100vw - 48px);
+        "
+      >
+        <img
+          class="preloader__layer preloader__layer--m"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+        <img
+          class="preloader__layer preloader__layer--r"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+        <img
+          class="preloader__layer preloader__layer--shine"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          aria-hidden="true"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+      </div>
+    </div>
+
+    <div>
+      <header class="header-adv header">
+        <div class="logo-adv">
+          <a class="a-logo" href="index.html"
+            ><img
+              class="google-img"
+              src="./images/Google.webp"
+              width="90"
+              height="30"
+              alt="Google"
+            />
+          </a>
+        </div>
+        <div class="tags">
+          <a href="./images.html">Images</a>
+        </div>
+      </header>
+      <hr />
+      <main class="main-adv main">
+        <div class="title">
+          <h2 class="title-adv">Advanced Search</h2>
+          <h3 class="subtitle-adv">Find pages with</h3>
+        </div>
+        <form
+          class="form-adv"
+          action="https://www.google.com/search"
+          method="get"
+        >
+          <div class="items-form">
+            <div class="inputForm">
+              <label class="lable-adv" for="as_q">All these words:</label>
+              <input class="input-adv" id="as_q" type="text" name="as_q" />
+            </div>
+            <div class="inputForm">
+              <label class="lable-adv" for="as_epq"
+                >This exact word or phrase:</label
+              >
+              <input class="input-adv" id="as_epq" type="text" name="as_epq" />
+            </div>
+            <div class="inputForm">
+              <label class="lable-adv" for="as_eo">Any of these words:</label>
+              <input class="input-adv" id="as_eo" type="text" name="as_oq" />
+            </div>
+            <div class="inputForm">
+              <label class="lable-adv" for="as_eq">None of these words:</label>
+              <input class="input-adv" id="as_eq" type="text" name="as_eq" />
+            </div>
+          </div>
+          <div class="btn-main__adv">
+            <button class="btn-adv">Advanced Search</button>
+          </div>
+        </form>
+      </main>
+    </div>
+    
+    <script src="js/Project.js"></script>
+    <script src="../../assets/preloader/preloader.js" defer></script>
+  </body>
+</html>
