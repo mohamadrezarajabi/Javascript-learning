@@ -47,7 +47,7 @@ let selectedTag = tags[0];
 
 const inputSearch = document.querySelector(".header-search-input");
 const SearchIcon = document.querySelector(".header-search-icon__search");
-const SearchKbd = document.querySelector(".header-search-kbd")
+const SearchKbd = document.querySelector(".header-search-kbd");
 const ulElem = document.querySelector(".notes");
 
 const mobileQuery = window.matchMedia("(max-width: 520px)");
@@ -58,7 +58,6 @@ function updateSearchPlaceholder(e) {
 
 updateSearchPlaceholder(mobileQuery);
 mobileQuery.addEventListener("change", updateSearchPlaceholder);
-
 
 function filterSearch() {
   const query = inputSearch.value.trim().toLowerCase();
@@ -73,7 +72,7 @@ function filterSearch() {
   });
 
   RenderNotes(searchNotes);
-};
+}
 
 inputSearch.addEventListener("input", filterSearch);
 
@@ -161,7 +160,7 @@ function RenderTags() {
   tagMenu.innerHTML = "";
   ulTagsList.innerHTML = "";
 
-  tags.forEach(function (tag,i) {
+  tags.forEach(function (tag, i) {
     const liTagList = document.createElement("li");
     const deleteTag = document.createElement("button");
 
@@ -221,15 +220,14 @@ const noteContent = document.querySelector(".note-content");
 const saveBtn = document.querySelector(".save-btn");
 const h1ModalTitle = document.querySelector(".editor-title");
 
-
-function RenderNotes(noteFilter=notes) {
+function RenderNotes(noteFilter = notes) {
   ulElem.innerHTML = "";
 
-  const notesEmpty = document.querySelector(".notes-empty")
-  if(notes.length === 0){
+  const notesEmpty = document.querySelector(".notes-empty");
+  if (notes.length === 0) {
     notesEmpty.classList.remove("hidden");
   } else {
-    notesEmpty.classList.add("hidden")
+    notesEmpty.classList.add("hidden");
   }
 
   noteFilter.forEach(function (note) {
@@ -285,28 +283,37 @@ function RenderNotes(noteFilter=notes) {
 
     li.append(header, summary, footer);
     ulElem.append(li);
-
-    pencil.addEventListener("click", function () {
-      editingNote = note;
-      inputModalCreate.value = note.title;
-      noteContent.textContent = note.content;
-
-      selectTag(note.tag);
-
-      modalCreate.classList.add("show");
-      h1ModalTitle.textContent = "ویرایش یادداشت";
-    });
-
-    trash.addEventListener("click", function () {
-      const index = notes.indexOf(note);
-      if (index !== -1){
-        notes.splice(index, 1);
-      }
-
-      RenderNotes();
-    });
   });
 }
+
+notesList.addEventListener("click", function (event) {
+  event.stopPropagation()
+
+  const pencil = event.target.closest(".li-footer-pencil");
+  const trash = event.target.closest(".li-footer-trash");
+
+  const noteElement = event.target.closest(".note");
+
+  const index = Array.from(notesList.children).indexOf(noteElement);
+  const note = notes[index];
+
+  if (pencil) {
+    editingNote = note;
+
+    inputModalCreate.value = note.title;
+    noteContent.textContent = note.content;
+
+    selectTag(note.tag);
+
+    modalCreate.classList.add("show");
+    h1ModalTitle.textContent = "ویرایش یادداشت";
+  }
+
+  if (trash) {
+    notes.splice(index, 1);
+    RenderNotes();
+  }
+});
 
 btnCreate.addEventListener("click", function () {
   editingNote = null;
@@ -319,25 +326,23 @@ btnCreate.addEventListener("click", function () {
 });
 
 modalCreate.addEventListener("keydown", function (event) {
-  if (event.key === "Enter"){
-    event.preventDefault()
-    saveBtn.click()
+  if (event.key === "Enter") {
+    event.preventDefault();
+    saveBtn.click();
   }
-})
+});
 
 tagModal.addEventListener("keydown", function (event) {
-  if (event.key === "Enter"){
-    event.preventDefault()
-    btnAddTag.click()
+  if (event.key === "Enter") {
+    event.preventDefault();
+    btnAddTag.click();
   }
-})
+});
 
 CloseModalCreate.addEventListener("click", function () {
   modalCreate.classList.remove("show");
   editingNote = null;
 });
-
-
 
 saveBtn.addEventListener("click", function () {
   if (inputModalCreate.value.trim() === "") return;
