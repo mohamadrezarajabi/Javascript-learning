@@ -730,3 +730,277 @@ body:not(.body-adv) .footer {
     width: clamp(150px, 22vh, 210px);
   }
 }
+
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: clip;
+}
+
+body:not(.body-adv) {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+body:not(.body-adv) .wrap {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+body:not(.body-adv) .header {
+  flex: 0 0 auto;
+  min-height: 56px;
+  padding: 12px clamp(16px, 3vw, 28px);
+}
+
+body:not(.body-adv) .main {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: 24px 16px;
+}
+
+body:not(.body-adv) .main > .container,
+body:not(.body-adv) .main .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 730px);
+  min-width: 0;
+  padding: 0;
+  gap: clamp(20px, 4vh, 30px);
+}
+
+body:not(.body-adv) .main .google-img {
+  display: block;
+  width: clamp(180px, 28vw, 272px);
+  max-width: 72vw;
+  height: auto;
+}
+
+body:not(.body-adv) .search-form,
+body:not(.body-adv) .main form:not(.form-adv) {
+  width: min(100%, 584px);
+  min-width: 0;
+}
+
+body:not(.body-adv) .formInput {
+  width: 100%;
+  min-width: 0;
+}
+
+body:not(.body-adv) .searchInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 44px;
+  border-radius: 24px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: normal;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+body:not(.body-adv) .searchInput:focus {
+  font-size: 16px;
+}
+
+body:not(.body-adv) .search-form.is-open .searchInput {
+  border-radius: 24px 24px 0 0;
+}
+
+body:not(.body-adv) .autocomplete-panel {
+  max-height: min(42svh, 360px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+body:not(.body-adv) .footer {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 48px;
+}
+
+@media (max-width: 600px) {
+  body:not(.body-adv) .header {
+    min-height: 52px;
+    padding: 10px 18px;
+    gap: 16px;
+  }
+
+  body:not(.body-adv) .header a {
+    font-size: 13px;
+  }
+
+  body:not(.body-adv) .main {
+    padding: 12px 20px 24px;
+  }
+
+  body:not(.body-adv) .main > .container,
+  body:not(.body-adv) .main .container {
+    gap: 22px;
+  }
+
+  body:not(.body-adv) .main .google-img {
+    width: clamp(180px, 54vw, 230px);
+  }
+
+  body:not(.body-adv) .searchInput {
+    height: 46px;
+    padding-inline: 42px;
+    font-size: 16px;
+  }
+
+  body:not(.body-adv) .img-svg {
+    top: 12px;
+    right: 13px;
+    left: auto;
+  }
+
+  body:not(.body-adv) .footer {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  body:not(.body-adv) .footer-left,
+  body:not(.body-adv) .footer-right {
+    width: 100%;
+    justify-content: center;
+    gap: 10px 18px;
+  }
+
+  body:not(.body-adv) .footer a {
+    font-size: 12px;
+  }
+
+  body:not(.body-adv) .autocomplete-panel {
+    max-height: 38svh;
+  }
+
+  body:not(.body-adv) .btns button {
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 360px) {
+  body:not(.body-adv) .main {
+    padding-inline: 14px;
+  }
+
+  body:not(.body-adv) .header {
+    gap: 12px;
+  }
+
+  body:not(.body-adv) .footer-left,
+  body:not(.body-adv) .footer-right {
+    gap: 10px 14px;
+  }
+
+  body:not(.body-adv) .btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  body:not(.body-adv) .btns button {
+    width: 100%;
+  }
+}
+
+@media (max-height: 560px) and (max-width: 700px) {
+  body:not(.body-adv) .main {
+    padding-block: 8px;
+  }
+
+  body:not(.body-adv) .main > .container,
+  body:not(.body-adv) .main .container {
+    gap: 12px;
+  }
+
+  body:not(.body-adv) .main .google-img {
+    width: clamp(130px, 24vh, 180px);
+  }
+
+  body:not(.body-adv) .footer {
+    padding-block: 8px;
+  }
+}
+
+body.body-adv {
+  display: block;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.body-adv .header-adv {
+  justify-content: space-between;
+}
+
+.body-adv .main-adv {
+  width: min(calc(100% - 40px), 900px);
+  margin: 24px auto 40px;
+}
+
+.body-adv .form-adv,
+.body-adv .items-form {
+  width: 100%;
+}
+
+.body-adv .inputForm {
+  width: 100%;
+  min-width: 0;
+}
+
+.body-adv .input-adv {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .body-adv .main-adv {
+    width: calc(100% - 32px);
+    margin-top: 20px;
+  }
+
+  .body-adv .inputForm {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .body-adv .lable-adv,
+  .body-adv .input-adv {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .body-adv .input-adv {
+    min-height: 40px;
+    font-size: 16px;
+  }
+
+  .body-adv .items-form {
+    gap: 20px;
+  }
+
+  .body-adv .btn-main__adv {
+    margin-top: 24px;
+  }
+}
