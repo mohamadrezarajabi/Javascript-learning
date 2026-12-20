@@ -584,3 +584,149 @@ body {
     padding-inline: 8px;
   }
 }
+
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body:not(.body-adv) {
+  display: block;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  gap: 0;
+}
+
+body:not(.body-adv) .wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
+  flex: none;
+}
+
+body:not(.body-adv) .header {
+  flex: 0 0 auto;
+  min-height: 60px;
+  padding: 16px 24px;
+}
+
+body:not(.body-adv) .main {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  padding: 0 16px 8vh;
+}
+
+body:not(.body-adv) .main > .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 730px);
+  min-width: 0;
+  gap: 28px;
+  padding: 0;
+}
+
+body:not(.body-adv) .main .google-img {
+  display: block;
+  width: clamp(180px, 28vw, 272px);
+  max-width: 72vw;
+  height: auto;
+}
+
+body:not(.body-adv) .search-form,
+body:not(.body-adv) .main form:not(.form-adv) {
+  width: min(100%, 584px);
+  min-width: 0;
+}
+
+body:not(.body-adv) .formInput {
+  width: 100%;
+}
+
+body:not(.body-adv) .searchInput {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 42px;
+  border-radius: 24px;
+  font-size: 16px;
+}
+
+body:not(.body-adv) .search-form.is-open .searchInput {
+  border-radius: 24px 24px 0 0;
+}
+
+body:not(.body-adv) .autocomplete-panel {
+  max-height: min(62vh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+body:not(.body-adv) .footer {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 48px;
+}
+
+@media (max-width: 600px) {
+  body:not(.body-adv) .header {
+    min-height: 56px;
+    padding: 12px 18px;
+    gap: 16px;
+  }
+
+  body:not(.body-adv) .main {
+    padding: 0 20px 10vh;
+  }
+
+  body:not(.body-adv) .main > .container {
+    gap: 24px;
+  }
+
+  body:not(.body-adv) .main .google-img {
+    width: clamp(180px, 52vw, 230px);
+  }
+
+  body:not(.body-adv) .searchInput {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  body:not(.body-adv) .footer {
+    padding: 16px 18px;
+    gap: 14px;
+  }
+
+  body:not(.body-adv) .footer-left,
+  body:not(.body-adv) .footer-right {
+    width: 100%;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+}
+
+@media (max-height: 650px) {
+  body:not(.body-adv) .main {
+    padding-top: 12px;
+    padding-bottom: 20px;
+  }
+
+  body:not(.body-adv) .main > .container {
+    gap: 16px;
+  }
+
+  body:not(.body-adv) .main .google-img {
+    width: clamp(150px, 22vh, 210px);
+  }
+}
