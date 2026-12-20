@@ -132,9 +132,13 @@ form {
 }
 
 .recent-searches {
-  border-top: 1px solid #5f6368;
+  border-top: none;
   margin: 8px 12px 0;
   padding: 12px 0 0;
+}
+
+.recent-searches.border-side {
+  border-top: 1px solid #5f6368;
 }
 
 .recent-header {
