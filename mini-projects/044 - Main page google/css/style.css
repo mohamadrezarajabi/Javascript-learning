@@ -389,3 +389,198 @@ button {
     width: 100%;
   }
 }
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  gap: clamp(2rem, 8vh, 5rem);
+}
+
+.wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.header {
+  box-sizing: border-box;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.main > .container,
+.main .container {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 16px;
+}
+
+.search-form,
+.main form:not(.form-adv) {
+  width: min(100%, 730px);
+}
+
+.formInput {
+  width: 100%;
+  min-width: 0;
+}
+
+.searchInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.footer {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.main-adv {
+  width: min(100% - 32px, 900px);
+  margin: 2rem auto 0;
+}
+
+.form-adv,
+.items-form {
+  width: 100%;
+}
+
+.inputForm {
+  width: 100%;
+  min-width: 0;
+}
+
+.input-adv {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  body {
+    gap: 2rem;
+  }
+
+  .main-adv {
+    margin-top: 1.5rem;
+  }
+
+  .title-adv {
+    font-size: clamp(22px, 5vw, 28px);
+  }
+
+  .subtitle-adv {
+    margin-top: 28px;
+    font-size: clamp(18px, 4vw, 22px);
+  }
+
+  .items-form {
+    gap: 24px;
+  }
+
+  .lable-adv {
+    width: 35%;
+    max-width: 35%;
+  }
+
+  .input-adv {
+    width: 65%;
+  }
+}
+
+@media (max-width: 520px) {
+  .header {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .searchInput {
+    padding: 12px 40px 12px 14px;
+    font-size: 16px;
+  }
+
+  .img-svg {
+    left: auto;
+    right: 12px;
+  }
+
+  .autocomplete-panel {
+    padding-inline: 0;
+  }
+
+  .suggestion-item,
+  .recent-item {
+    font-size: 14px;
+  }
+
+  .btns {
+    padding-inline: 10px;
+  }
+
+  .btns button {
+    flex: 1 1 135px;
+  }
+
+  .footer {
+    align-items: center;
+    padding: 18px 16px;
+  }
+
+  .footer-left,
+  .footer-right {
+    justify-content: center;
+    gap: 12px 16px;
+  }
+
+  .inputForm {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .lable-adv,
+  .input-adv {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .btn-main__adv {
+    margin-top: 28px;
+  }
+
+  .google-imges::after {
+    right: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .header {
+    gap: 10px;
+  }
+
+  .header a {
+    font-size: 12px;
+  }
+
+  .btns {
+    flex-direction: column;
+  }
+
+  .btns button {
+    width: 100%;
+  }
+
+  .recent-header {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+}
