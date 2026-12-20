@@ -5,12 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>New Tab</title>
-    <meta name="description" content="Explore New Tab, an interactive web project built with HTML, CSS and JavaScript." />
+    <meta
+      name="description"
+      content="Explore New Tab, an interactive web project built with HTML, CSS and JavaScript."
+    />
 
     <meta property="og:title" content="New Tab" />
-    <meta property="og:description" content="Explore New Tab, an interactive web project built with HTML, CSS and JavaScript." />
+    <meta
+      property="og:description"
+      content="Explore New Tab, an interactive web project built with HTML, CSS and JavaScript."
+    />
 
-    <meta property="og:image" content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/044%20-%20Main%20page%20google/preview.png?v=dc6d06ae" />
+    <meta
+      property="og:image"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/044%20-%20Main%20page%20google/preview.png?v=dc6d06ae"
+    />
     <meta property="og:type" content="website" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,16 +32,32 @@
     <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
     <link rel="stylesheet" href="../../assets/style/common.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="canonical" href="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/044%20-%20Main%20page%20google/" />
-    <link rel="shortcut icon" href="./images/icons8-google-16.webp" type="image/x-icon">
-    <meta property="og:url" content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/044%20-%20Main%20page%20google/" />
+    <link
+      rel="canonical"
+      href="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/044%20-%20Main%20page%20google/"
+    />
+    <link
+      rel="shortcut icon"
+      href="./images/icons8-google-16.webp"
+      type="image/x-icon"
+    />
+    <meta
+      property="og:url"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/044%20-%20Main%20page%20google/"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="New Tab" />
-    <meta name="twitter:description" content="Explore New Tab, an interactive web project built with HTML, CSS and JavaScript." />
-    <meta name="twitter:image" content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/044%20-%20Main%20page%20google/preview.png?v=dc6d06ae" />
+    <meta
+      name="twitter:description"
+      content="Explore New Tab, an interactive web project built with HTML, CSS and JavaScript."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mohamadrezarajabi.github.io/Javascript-learning/mini-projects/044%20-%20Main%20page%20google/preview.png?v=dc6d06ae"
+    />
   </head>
 
   <body>
@@ -125,14 +150,20 @@
             width="350"
             alt="Google"
           />
-          <form action="https://www.google.com/search" method="get">
+          <form
+            action="https://www.google.com/search"
+            method="get"
+            class="search-form"
+          >
             <div class="formInput">
               <input
                 type="search"
                 class="searchInput"
                 name="q"
                 placeholder="Search Google or type a URL"
+                autocomplete="off"
               />
+
               <div class="img-svg">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -146,16 +177,37 @@
                   stroke-linejoin="round"
                   class="lucide lucide-search preview-icon"
                 >
-                  <path d="m21 21-4.34-4.34" />
-                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.34-4.34"></path>
+                  <circle cx="11" cy="11" r="8"></circle>
                 </svg>
               </div>
             </div>
-            <div class="btns">
-              <button type="submit">Google Search</button>
-              <button type="submit" name="btnI" value="I'm Feeling Lucky">
-                I'm Feeling Lucky
-              </button>
+
+            <div class="autocomplete-panel">
+              <div class="suggestions">
+                <div class="suggestion-item">python tutorial</div>
+                <div class="suggestion-item">python programming</div>
+                <div class="suggestion-item">python projects</div>
+                <div class="suggestion-item">python for beginners</div>
+              </div>
+
+              <div class="recent-searches">
+                <div class="recent-header">
+                  <span>Recent searches</span>
+                  <button type="button">Clear history</button>
+                </div>
+
+                <div class="recent-item">JavaScript tutorial</div>
+                <div class="recent-item">HTML CSS projects</div>
+                <div class="recent-item">Python Django</div>
+              </div>
+
+              <div class="btns">
+                <button type="submit">Google Search</button>
+                <button type="submit" name="btnI" value="I'm Feeling Lucky">
+                  I'm Feeling Lucky
+                </button>
+              </div>
             </div>
           </form>
         </div>
@@ -195,6 +247,7 @@
       </section>
     </div>
 
+    <script src="./js/project.js"></script>
     <script src="../../assets/preloader/preloader.js" defer></script>
   </body>
 </html>
