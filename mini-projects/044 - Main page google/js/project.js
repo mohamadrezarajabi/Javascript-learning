@@ -16,23 +16,32 @@ document.addEventListener("click", function (event) {
 });
 
 function saveLogal(name) {
-  const savedHistory = JSON.parse(localStorage.getItem("history")) || [];
-  const updatedHistory = savedHistory.filter((item) => item !== name);
+  if (!localStorage.getItem("history")) {
+    localStorage.setItem("history", JSON.stringify([name]));
+  } else {
+    const history = JSON.parse(localStorage.getItem("history"));
+    const nameStatus = history.includes(name);
 
-  updatedHistory.push(name);
+    if (!nameStatus) {
+      history.push(name);
 
-  if (updatedHistory.length > 5) {
-    updatedHistory.shift();
+      if (history.length > 4) {
+        history.shift();
+      }
+
+      localStorage.setItem("history", JSON.stringify(history));
+    }
   }
 
-  localStorage.setItem("history", JSON.stringify(updatedHistory));
   recentSearch.innerHTML = "";
 
-  updatedHistory.slice().reverse().forEach(function (item) {
-    const recentItem = document.createElement("div");
-    recentItem.className = "recent-item";
-    recentItem.textContent = item;
-    recentSearch.appendChild(recentItem);
+  const savedHistory = JSON.parse(localStorage.getItem("history"));
+
+  savedHistory.forEach(function (item) {
+    recentSearch.insertAdjacentHTML(
+      "beforeend",
+      `<div class="recent-item">${item}</div>`,
+    );
   });
 }
 
@@ -40,8 +49,6 @@ searchInput.addEventListener("input", async function () {
   const query = searchInput.value.trim();
 
   if (!query) {
-    suggestionsElem.innerHTML = "";
-    history.classList.remove("border-side");
     return;
   }
 
@@ -51,62 +58,56 @@ searchInput.addEventListener("input", async function () {
     );
 
     const data = await response.json();
-    const suggestions = data[1] || [];
+
+    const suggestions = data[1];
 
     suggestionsElem.innerHTML = "";
-    history.classList.toggle("border-side", suggestions.length > 0);
-
-    for (let i = 0; i < 6 && i < suggestions.length; i++) {
-      const suggestionItem = document.createElement("div");
-      suggestionItem.className = "suggestion-item";
-      suggestionItem.textContent = suggestions[i];
-      suggestionsElem.appendChild(suggestionItem);
+    if (suggestions.length === 0) {
+      history.classList.remove("border-side");
+    } else {
+      history.classList.add("border-side");
     }
+    for (let i = 0; i < 6 && i < suggestions.length; i++) {
+      suggestionsElem.insertAdjacentHTML(
+        "beforeend",
+        `
+        <div class="suggestion-item">${suggestions[i]}</div>
+        `,
+      );
+    }
+    suggestionsElem.addEventListener(
+      "click",
+      function (event) {
+        searchInput.value = event.target.innerHTML;
+        saveLogal(searchInput.value);
+        searchForm.requestSubmit();
+      },
+      { capture: true },
+    );
   } catch (error) {
     console.log("Error fetching suggestions:", error);
   }
 });
 
-suggestionsElem.addEventListener("click", function (event) {
-  const suggestionItem = event.target.closest(".suggestion-item");
-
-  if (!suggestionItem) {
-    return;
-  }
-
-  searchInput.value = suggestionItem.textContent;
-  searchForm.requestSubmit();
-});
-
-searchForm.addEventListener("submit", function () {
-  const query = searchInput.value.trim();
-
-  if (query) {
-    saveLogal(query);
-  }
-});
-
 const savedHistory = JSON.parse(localStorage.getItem("history")) || [];
 
-savedHistory.slice().reverse().forEach(function (item) {
-  const recentItem = document.createElement("div");
-  recentItem.className = "recent-item";
-  recentItem.textContent = item;
-  recentSearch.appendChild(recentItem);
+savedHistory.forEach(function (item) {
+  recentSearch.insertAdjacentHTML(
+    "beforeend",
+    `<div class="recent-item">${item}</div>`,
+  );
 });
 
-recentSearch.addEventListener("click", function (event) {
-  const recentItem = event.target.closest(".recent-item");
+recentSearch.addEventListener(
+  "click",
+  function (event) {
+    searchInput.value = event.target.innerHTML;
+    searchForm.requestSubmit();
+  },
+  { capture: true },
+);
 
-  if (!recentItem) {
-    return;
-  }
-
-  searchInput.value = recentItem.textContent;
-  searchForm.requestSubmit();
-});
-
-recentHeaderBotton.addEventListener("click", function () {
-  recentSearch.innerHTML = "";
-  localStorage.setItem("history", JSON.stringify([]));
-});
+recentHeaderBotton.addEventListener('click', function (){
+  recentSearch.innerHTML = ''
+  localStorage.setItem('history',JSON.stringify([]))
+})
