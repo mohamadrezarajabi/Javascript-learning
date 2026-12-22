@@ -115,7 +115,7 @@ body:not(.body-adv) .wrap {
 }
 
 .main .google-img {
-  width: clamp(180px, 25vw, 272px);
+  width: clamp(230px, 25vw, 272px);
   max-width: min(72vw, 100%);
 }
 
@@ -200,7 +200,8 @@ body:not(.body-adv) .wrap {
   top: calc(100% - 1px);
   left: 0;
   width: 100%;
-  max-height: min(42svh, 360px);
+  /* Ends above the footer: half the viewport, minus the space used around the input */
+  max-height: clamp(120px, calc(50svh - 144px), 360px);
   padding: 10px 0 16px;
   overflow-x: hidden;
   overflow-y: auto;
@@ -345,7 +346,7 @@ body:not(.body-adv) .wrap {
   position: relative;
   display: flex;
   align-items: flex-end;
-  width: clamp(180px, 25vw, 272px);
+  width: clamp(230px, 25vw, 272px);
   max-width: 72vw;
 }
 
@@ -583,6 +584,10 @@ body.body-adv {
     right: 13px;
   }
 
+  .autocomplete-panel {
+    max-height: min(42svh, 360px);
+  }
+
   .footer {
     flex-direction: column;
     align-items: center;
@@ -658,6 +663,10 @@ body.body-adv {
     padding-inline: 14px;
   }
 
+  .searchInput {
+    padding-left: 20px;
+  }
+
   .btns {
     flex-direction: column;
     width: 100%;
@@ -690,12 +699,26 @@ body.body-adv {
     gap: 14px;
   }
 
-  body:not(.body-adv) .main .google-img {
+  body:not(.body-adv) .main .container > .google-img,
+  body:not(.body-adv) .main .logo {
     width: clamp(140px, 24vh, 190px);
+  }
+
+  body:not(.body-adv) .google-imges::after {
+    bottom: -6px;
+    font-size: 10px;
   }
 
   body:not(.body-adv) .footer {
     padding-block: 8px;
+  }
+}
+
+/* Very short screens: keep the suggestions inside the viewport */
+
+@media (max-height: 360px) {
+  .autocomplete-panel {
+    max-height: 96px;
   }
 }
 
