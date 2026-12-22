@@ -100,6 +100,7 @@ body:not(.body-adv) .wrap {
   width: 100%;
   min-width: 0;
   padding: clamp(24px, 5vh, 56px) 16px;
+  transform: translateY(-180px);
 }
 
 .main > .container,
@@ -150,7 +151,10 @@ body:not(.body-adv) .wrap {
   font-family: inherit;
   font-size: 16px;
   line-height: normal;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-radius 0.2s ease;
   -webkit-appearance: none;
   appearance: none;
 }
@@ -214,7 +218,10 @@ body:not(.body-adv) .wrap {
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
 }
 
 .search-form.is-open .autocomplete-panel {
@@ -298,7 +305,9 @@ body:not(.body-adv) .wrap {
   background: var(--surface);
   color: var(--text);
   font-size: 14px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .btns button:hover {
@@ -504,7 +513,9 @@ body.body-adv {
   border-radius: 8px;
   background: #336ef3;
   color: #fff;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn-adv:hover {

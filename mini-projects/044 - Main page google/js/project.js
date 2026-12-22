@@ -45,48 +45,60 @@ function saveLogal(name) {
   });
 }
 
-searchInput.addEventListener("input", async () => {
+let suggestionsTimeout;
+
+searchInput.addEventListener("input", () => {
+  clearTimeout(suggestionsTimeout);
+
   const query = searchInput.value.trim();
 
   if (!query) {
+    suggestionsElem.innerHTML = "";
+    history.classList.remove("border-side");
     return;
   }
 
-  try {
-    const response = await fetch(
-      `https://proxy.cors.dev/https://suggestqueries.google.com/complete/search?client=firefox&q=${encodeURIComponent(query)}`,
-    );
+  suggestionsTimeout = setTimeout(async () => {
+    try {
+      const url = `https://suggestqueries.google.com/complete/search?client=firefox&q=${encodeURIComponent(query)}`;
 
-    const data = await response.json();
-
-    const suggestions = data[1];
-
-    suggestionsElem.innerHTML = "";
-    if (suggestions.length === 0) {
-      history.classList.remove("border-side");
-    } else {
-      history.classList.add("border-side");
-    }
-    for (let i = 0; i < 6 && i < suggestions.length; i++) {
-      suggestionsElem.insertAdjacentHTML(
-        "beforeend",
-        `
-        <div class="suggestion-item">${suggestions[i]}</div>
-        `,
+      const response = await fetch(
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
       );
+
+      if (!response.ok) {
+        throw new Error(`HTTP Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const suggestions = data[1] || [];
+
+      suggestionsElem.innerHTML = "";
+
+      history.classList.toggle("border-side", suggestions.length > 0);
+
+      suggestions.slice(0, 6).forEach((suggestion) => {
+        const item = document.createElement("div");
+
+        item.classList.add("suggestion-item");
+        item.textContent = suggestion;
+
+        suggestionsElem.appendChild(item);
+      });
+    } catch (error) {
+      console.error("Error fetching suggestions:", error);
     }
-    suggestionsElem.addEventListener(
-      "click",
-      (event) => {
-        searchInput.value = event.target.innerHTML;
-        saveLogal(searchInput.value);
-        searchForm.requestSubmit();
-      },
-      { capture: true },
-    );
-  } catch (error) {
-    console.log("Error fetching suggestions:", error);
-  }
+  }, 300);
+});
+
+suggestionsElem.addEventListener("click", (event) => {
+  const item = event.target.closest(".suggestion-item");
+
+  if (!item) return;
+
+  searchInput.value = item.textContent;
+  saveLogal(searchInput.value);
+  searchForm.requestSubmit();
 });
 
 const savedHistory = JSON.parse(localStorage.getItem("history")) || [];
