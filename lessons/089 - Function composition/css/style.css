@@ -1,0 +1,386 @@
+body {
+  background-color: #5f5f5f;
+  --color-accent: #fff;
+  font-family: "Vazirmatn";
+}
+
+.page {
+  flex: 1 0 auto;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: #1e1e2e;
+  color: #fff;
+  font-family: sans-serif;
+  text-align: center;
+}
+.composition-lab {
+  --comp-bg: #1e1e2e;
+  --comp-surface: #181825;
+  --comp-border: #313244;
+  --comp-text: #cdd6f4;
+  --comp-muted: #a6adc8;
+  --comp-blue: #89b4fa;
+  --comp-green: #a6e3a1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--comp-text);
+}
+
+/* Header */
+
+.composition-lab .lab-header {
+  padding: 8px 0;
+}
+
+.composition-lab .lab-tag {
+  display: inline-block;
+  color: var(--comp-blue);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.composition-lab .lab-header h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  margin: 0 0 10px;
+}
+
+.composition-lab .lab-header p,
+.composition-lab .section-heading p,
+.composition-lab .todo-heading p {
+  color: var(--comp-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Panels */
+
+.composition-lab .level-panel,
+.composition-lab .playground-card,
+.composition-lab .pipeline-card,
+.composition-lab .todo-card,
+.composition-lab .code-card {
+  background: var(--comp-bg);
+  border: 1px solid var(--comp-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.composition-lab .section-heading,
+.composition-lab .todo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.composition-lab .section-heading h2,
+.composition-lab .todo-heading h2 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.composition-lab .section-heading strong {
+  font-size: 14px;
+}
+
+.composition-lab .step-badge {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  background: var(--comp-surface);
+  border-radius: 8px;
+  color: var(--comp-blue);
+  font-size: 12px;
+}
+
+/* Explanation Levels */
+
+.composition-lab .level-buttons {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.composition-lab .level-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--comp-border);
+  border-radius: 7px;
+  background: var(--comp-surface);
+  color: var(--comp-muted);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.composition-lab .level-btn.active {
+  border-color: var(--comp-blue);
+  background: #26354d;
+  color: var(--comp-blue);
+}
+
+.composition-lab #level-description {
+  color: var(--comp-text);
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* Todo Input */
+
+.composition-lab label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.composition-lab .input-row {
+  display: flex;
+  gap: 9px;
+}
+
+.composition-lab #todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #45475a;
+  border-radius: 8px;
+  background: var(--comp-surface);
+  color: var(--comp-text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.composition-lab #todo-input:focus {
+  border-color: var(--comp-blue);
+}
+
+.composition-lab button:focus-visible,
+.composition-lab input:focus-visible {
+  outline: 2px solid var(--comp-blue);
+  outline-offset: 3px;
+}
+
+.composition-lab .add-btn {
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--comp-blue);
+  color: #181825;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.composition-lab .add-btn:hover {
+  filter: brightness(1.1);
+}
+
+.composition-lab .form-message {
+  min-height: 18px;
+  margin: 9px 0 0;
+  color: var(--comp-muted);
+  font-size: 11px;
+}
+
+/* Pipeline */
+
+.composition-lab .pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.composition-lab .pipeline-step {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px;
+  background: var(--comp-surface);
+  border: 1px solid var(--comp-border);
+  border-radius: 9px;
+}
+
+.composition-lab .step-number {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  background: #313244;
+  color: var(--comp-blue);
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.composition-lab .pipeline-step strong {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.composition-lab .pipeline-step code {
+  color: var(--comp-green);
+  direction: ltr;
+  text-align: left;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.composition-lab .final-step {
+  border-color: #466c55;
+}
+
+.composition-lab .flow-explanation {
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 8px;
+  background: #25283a;
+  color: var(--comp-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* Todo List */
+
+.composition-lab .todo-count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: var(--comp-surface);
+  color: var(--comp-muted);
+  font-size: 11px;
+}
+
+.composition-lab .todo-count strong {
+  color: var(--comp-blue);
+  font-size: 15px;
+}
+
+.composition-lab #todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.composition-lab .todo-item,
+.composition-lab .empty-state {
+  padding: 13px 15px;
+  border: 1px solid var(--comp-border);
+  border-radius: 8px;
+  background: var(--comp-surface);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.composition-lab .todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.composition-lab .todo-item::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--comp-green);
+}
+
+.composition-lab .empty-state {
+  color: var(--comp-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Code */
+
+.composition-lab pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--comp-surface);
+  border: 1px solid var(--comp-border);
+  border-radius: 8px;
+  direction: ltr;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 12px;
+}
+
+.composition-lab pre code {
+  color: var(--comp-green);
+  font-family: Consolas, monospace;
+}
+
+.composition-lab .code-note {
+  margin-top: 13px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--comp-surface);
+}
+
+.composition-lab .code-note strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--comp-blue);
+  font-size: 12px;
+}
+
+.composition-lab .code-note p {
+  color: var(--comp-muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .composition-lab .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .composition-lab .level-panel,
+  .composition-lab .playground-card,
+  .composition-lab .pipeline-card,
+  .composition-lab .todo-card,
+  .composition-lab .code-card {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .composition-lab .input-row {
+    flex-direction: column;
+  }
+
+  .composition-lab .add-btn {
+    padding: 12px;
+  }
+
+  .composition-lab .pipeline-step {
+    padding: 10px;
+  }
+}
