@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="preload"
+      as="image"
+      href="../../assets/images/Logo.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
+    <link rel="stylesheet" href="../../assets/style/common.css" />
+  </head>
+  <body>
+    <div
+      class="preloader"
+      id="preloader"
+      role="status"
+      aria-live="polite"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      "
+    >
+      <span class="visually-hidden">Loading</span>
+      <div
+        class="preloader__logo"
+        style="
+          display: grid;
+          width: min(clamp(180px, 26vw, 340px), 60vh);
+          max-width: calc(100vw - 48px);
+        "
+      >
+        <img
+          class="preloader__layer preloader__layer--m"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+        <img
+          class="preloader__layer preloader__layer--r"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+        <img
+          class="preloader__layer preloader__layer--shine"
+          src="../../assets/images/Logo.webp"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          aria-hidden="true"
+          style="
+            grid-area: 1 / 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          "
+        />
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="wrap">
+        <div class="hof-lab">
+          <header class="hof-header">
+            <span class="hof-tag">JAVASCRIPT · FUNCTIONS</span>
+            <h1>Higher-Order Functions</h1>
+            <p>تابع‌هایی که می‌توانند تابع دیگری دریافت کنند یا برگردانند.</p>
+          </header>
+
+          <!-- Explanation Level -->
+
+          <section class="hof-card level-card">
+            <div class="section-heading">
+              <strong>سطح توضیحات</strong>
+              <span>یکی را انتخاب کن</span>
+            </div>
+
+            <div class="level-buttons">
+              <button
+                type="button"
+                class="level-btn active"
+                data-level="beginner"
+              >
+                مبتدی
+              </button>
+
+              <button type="button" class="level-btn" data-level="intermediate">
+                متوسط
+              </button>
+
+              <button type="button" class="level-btn" data-level="professional">
+                حرفه‌ای
+              </button>
+            </div>
+
+            <p id="level-description">
+              Higher-Order Function یا HOF تابعی است که یک تابع دیگر را دریافت
+              می‌کند یا یک تابع دیگر را برمی‌گرداند.
+            </p>
+          </section>
+
+          <!-- Array Methods -->
+
+          <section class="hof-card">
+            <div class="section-heading">
+              <div>
+                <span class="section-number">01</span>
+                <h2>Array Methods</h2>
+                <p>ببین متدهای آرایه چطور از Callback استفاده می‌کنند.</p>
+              </div>
+            </div>
+
+            <div class="array-preview">
+              <span class="small-label">NUMBERS ARRAY</span>
+              <div class="number-list">
+                <span>12</span>
+                <span>31</span>
+                <span>42</span>
+                <span>89</span>
+                <span>56</span>
+                <span>73</span>
+              </div>
+            </div>
+
+            <label for="condition-select">شرط Callback</label>
+
+            <select id="condition-select">
+              <option value="greater">عدد بزرگ‌تر از 50</option>
+              <option value="even">عدد زوج</option>
+              <option value="greater30">عدد بزرگ‌تر از 30</option>
+            </select>
+
+            <p class="action-hint">
+              یکی از متدها را انتخاب کن تا نتیجه اجرای Callback را ببینی.
+            </p>
+
+            <div class="method-buttons">
+              <button
+                type="button"
+                class="method-btn active"
+                data-method="forEach"
+              >
+                forEach()
+              </button>
+
+              <button type="button" class="method-btn" data-method="find">
+                find()
+              </button>
+
+              <button type="button" class="method-btn" data-method="some">
+                some()
+              </button>
+
+              <button type="button" class="method-btn" data-method="filter">
+                filter()
+              </button>
+
+              <button type="button" class="method-btn" data-method="every">
+                every()
+              </button>
+
+              <button
+                type="button"
+                class="method-btn fill-method"
+                data-method="fill"
+              >
+                fill()
+              </button>
+            </div>
+
+            <div class="array-result">
+              <div class="result-heading">
+                <strong id="method-title">نتیجه forEach()</strong>
+                <span class="result-status">RESULT</span>
+              </div>
+
+              <div id="method-result" class="method-result" aria-live="polite">
+                <span class="result-placeholder">در انتظار اجرای متد...</span>
+              </div>
+
+              <div class="callback-info">
+                <span>تعداد اجرای Callback</span>
+                <strong id="callback-count">0</strong>
+              </div>
+
+              <p id="method-explanation" class="method-explanation">
+                برای هر عضو آرایه، تابع Callback اجرا می‌شود.
+              </p>
+            </div>
+
+            <div class="code-container">
+              <div class="code-header">
+                <span>CODE THAT RAN</span>
+                <span>JavaScript</span>
+              </div>
+
+              <pre><code id="array-code">numbers.forEach(function (number) {
+  // Your callback runs here
+});</code></pre>
+            </div>
+
+            <div class="fill-note">
+              <strong>نکته درباره fill()</strong>
+              <p>
+                fill یک مقدار می‌گیرد و اعضای آرایه را تغییر می‌دهد؛ Callback
+                دریافت نمی‌کند، پس در این مثال HOF نیست.
+              </p>
+            </div>
+          </section>
+
+          <!-- Callback Function -->
+
+          <section class="hof-card">
+            <div class="section-heading">
+              <div>
+                <span class="section-number">02</span>
+                <h2>Callback Function</h2>
+                <p>یک تابع را به تابع دیگری ارسال کن.</p>
+              </div>
+            </div>
+
+            <form id="book-form">
+              <div class="form-fields">
+                <div>
+                  <label for="book-title">عنوان کتاب</label>
+                  <input
+                    type="text"
+                    id="book-title"
+                    placeholder="مثلاً شاهنامه"
+                  />
+                </div>
+
+                <div>
+                  <label for="book-author">نویسنده</label>
+                  <input
+                    type="text"
+                    id="book-author"
+                    placeholder="مثلاً فردوسی"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="primary-btn">افزودن کتاب</button>
+
+              <p id="book-message" class="book-message" aria-live="polite">
+                اطلاعات کتاب را وارد کن و دکمه را بزن.
+              </p>
+            </form>
+
+            <div class="book-list-container">
+              <div class="list-heading">
+                <strong>کتاب‌های اضافه‌شده</strong>
+                <span id="book-count">0</span>
+              </div>
+
+              <ul id="book-list">
+                <li class="empty-book">هنوز کتابی اضافه نشده است.</li>
+              </ul>
+            </div>
+
+            <div class="code-container">
+              <div class="code-header">
+                <span>CODE THAT RAN</span>
+                <span>JavaScript</span>
+              </div>
+
+              <pre><code id="book-code">function addBook(title, author, successAddFn) {
+  if (title && author) {
+    const newBook = { title, author };
+
+    books.push(newBook);
+
+    successAddFn();
+  }
+}</code></pre>
+            </div>
+
+            <div class="callback-explanation">
+              <strong>اینجا چه اتفاقی افتاد؟</strong>
+              <p id="callback-explanation">
+                تابع addBook یک تابع دیگر به نام successAddFn دریافت می‌کند. بعد
+                از اضافه شدن کتاب، آن Callback اجرا می‌شود.
+              </p>
+            </div>
+          </section>
+
+          <!-- Return Function -->
+
+          <section class="hof-card">
+            <div class="section-heading">
+              <div>
+                <span class="section-number">03</span>
+                <h2>Returning a Function</h2>
+                <p>این بار تابع، یک تابع دیگر برمی‌گرداند.</p>
+              </div>
+            </div>
+
+            <label for="double-input">عدد ورودی</label>
+
+            <div class="input-row">
+              <input type="number" id="double-input" value="5" />
+
+              <button type="button" id="run-double" class="primary-btn">
+                اجرای تابع
+              </button>
+            </div>
+
+            <div class="function-flow">
+              <div class="flow-box">
+                <span>مرحله اول</span>
+                <strong>double(number)</strong>
+                <p>تابع بیرونی اجرا می‌شود.</p>
+              </div>
+
+              <div class="flow-arrow">↓</div>
+
+              <div class="flow-box">
+                <span>مرحله دوم</span>
+                <strong>Returned Function</strong>
+                <p>تابع بیرونی یک تابع دیگر برمی‌گرداند.</p>
+              </div>
+
+              <div class="flow-arrow">↓</div>
+
+              <div class="flow-box final-flow">
+                <span>مرحله سوم</span>
+                <strong>returnedFunction()</strong>
+                <p>تابع برگشتی اجرا می‌شود.</p>
+              </div>
+            </div>
+
+            <div class="function-output" aria-live="polite">
+              <div>
+                <span>مقدار محاسبه‌شده</span>
+                <strong id="double-result">—</strong>
+              </div>
+
+              <div>
+                <span>نوع مقدار برگشتی</span>
+                <strong id="returned-type">—</strong>
+              </div>
+
+              <div>
+                <span>نتیجه اجرای تابع داخلی</span>
+                <strong id="inner-result">—</strong>
+              </div>
+            </div>
+
+            <div class="code-container">
+              <div class="code-header">
+                <span>CODE THAT RAN</span>
+                <span>JavaScript</span>
+              </div>
+
+              <pre><code id="double-code">function double(number) {
+  const doubled = number * 2;
+
+  return function () {
+    return `Output function: ${doubled}`;
+  };
+}
+
+const returnedFunction = double(5);
+
+returnedFunction();</code></pre>
+            </div>
+
+            <p class="return-explanation" id="return-explanation">
+              تابع double یک تابع دیگر را برمی‌گرداند؛ پس خودش یک Higher-Order
+              Function است.
+            </p>
+          </section>
+
+          <!-- Final Summary -->
+
+          <section class="hof-card summary-card">
+            <strong>پس HOF چه کاری انجام می‌دهد؟</strong>
+
+            <div class="summary-row">
+              <span>01</span>
+              <p>می‌تواند یک تابع را به‌عنوان ورودی دریافت کند.</p>
+            </div>
+
+            <div class="summary-row">
+              <span>02</span>
+              <p>می‌تواند یک تابع دیگر را به‌عنوان خروجی برگرداند.</p>
+            </div>
+
+            <div class="summary-row">
+              <span>03</span>
+              <p>متدهای آرایه و Callbackها نمونه‌های پرکاربرد آن هستند.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- MR Signature Footer -->
+    <footer class="mr-signature" dir="ltr" lang="en">
+      <div class="mr-signature__identity">
+        <img
+          src="../../assets/images/Logo.webp"
+          alt="logo"
+          class="mr-signature__badge"
+          aria-hidden="true"
+        />
+        <span class="mr-signature__text">
+          <span class="mr-signature__name">Mohamad Reza Rajabi</span>
+          <span class="mr-signature__role">— design &amp; development</span>
+        </span>
+      </div>
+      <div class="mr-signature__links">
+        <span class="mr-signature__year">© <span data-year></span></span>
+        <a
+          href="https://github.com/mohamadrezarajabi"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+      <script>
+        document
+          .querySelectorAll(".mr-signature [data-year]")
+          .forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+          });
+      </script>
+    </footer>
+    <script src="js/app.js"></script>
+    <script src="../../assets/preloader/preloader.js" defer></script>
+  </body>
+</html>
