@@ -46,9 +46,25 @@ function saveLogal(name) {
 }
 
 let suggestionsTimeout;
+let suggestionsScript;
+let suggestionsCallback;
+
+function clearSuggestionsRequest() {
+  if (suggestionsScript) {
+    suggestionsScript.remove();
+  }
+
+  if (suggestionsCallback) {
+    delete window[suggestionsCallback];
+  }
+
+  suggestionsScript = null;
+  suggestionsCallback = null;
+}
 
 searchInput.addEventListener("input", () => {
   clearTimeout(suggestionsTimeout);
+  clearSuggestionsRequest();
 
   const query = searchInput.value.trim();
 
@@ -58,23 +74,19 @@ searchInput.addEventListener("input", () => {
     return;
   }
 
-  suggestionsTimeout = setTimeout(async () => {
-    try {
-      const url = `https://suggestqueries.google.com/complete/search?client=firefox&q=${encodeURIComponent(query)}`;
+  suggestionsTimeout = setTimeout(() => {
+    const callbackName = `googleSuggestions_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const script = document.createElement("script");
 
-      const response = await fetch(
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-      );
+    suggestionsCallback = callbackName;
+    suggestionsScript = script;
 
-      if (!response.ok) {
-        throw new Error(`HTTP Error: ${response.status}`);
-      }
+    window[callbackName] = (data) => {
+      if (suggestionsCallback !== callbackName) return;
 
-      const data = await response.json();
-      const suggestions = data[1] || [];
+      const suggestions = Array.isArray(data?.[1]) ? data[1] : [];
 
       suggestionsElem.innerHTML = "";
-
       history.classList.toggle("border-side", suggestions.length > 0);
 
       suggestions.slice(0, 6).forEach((suggestion) => {
@@ -85,9 +97,26 @@ searchInput.addEventListener("input", () => {
 
         suggestionsElem.appendChild(item);
       });
-    } catch (error) {
-      console.error("Error fetching suggestions:", error);
-    }
+
+      clearSuggestionsRequest();
+    };
+
+    script.onerror = () => {
+      if (suggestionsCallback !== callbackName) return;
+
+      clearSuggestionsRequest();
+      console.error("Error fetching suggestions: Google Suggestions request failed.");
+    };
+
+    const params = new URLSearchParams({
+      client: "firefox",
+      hl: "en",
+      q: query,
+      callback: callbackName,
+    });
+
+    script.src = `https://suggestqueries.google.com/complete/search?${params}`;
+    document.head.appendChild(script);
   }, 300);
 });
 
