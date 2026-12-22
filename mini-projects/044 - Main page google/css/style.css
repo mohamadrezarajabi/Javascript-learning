@@ -732,3 +732,12 @@ body.body-adv {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Index page: fit the layout to the viewport without creating page scroll */
+body:not(.body-adv) .wrap:not(.container) {
+  min-height: 0;
+}
+
+body:not(.body-adv) .wrap:not(.container) .main > .container {
+  transform: translateY(-12px);
+}
