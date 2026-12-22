@@ -38,7 +38,10 @@
 }
 .header-search svg,
 .header-icon svg,
-.outline-button svg {
+.outline-button svg,
+.header-search i,
+.header-icon i,
+.outline-button i {
   width: 18px;
   height: 18px;
   fill: none;
@@ -86,12 +89,17 @@
   display: grid;
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   place-items: center;
-  border: 1px solid var(--color-border-default);
+  padding: 0;
+  border: 0;
   border-radius: 10px;
-  background: var(--color-bg-surface);
+  background: transparent;
   color: var(--color-text-secondary);
 }
+.header-icon > svg { display: block; width: 36px; height: 36px; }
+.notification-dot { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border: 1px solid var(--color-bg-surface); border-radius: 50%; background: var(--color-status-danger); }
+.header-avatar { display: grid; width: 36px; height: 36px; flex-shrink: 0; place-items: center; border: 1px solid var(--color-border-default); border-radius: 50%; background: var(--color-accent-primary-soft); color: var(--color-accent-primary); font-size: 12px; font-weight: 700; }
 .header-icon i {
   position: absolute;
   top: 7px;
@@ -192,7 +200,8 @@
   border-radius: 9px;
   background: rgb(255 255 255 / 15%);
 }
-.stat-icon svg {
+.stat-icon svg,
+.stat-icon i {
   width: 17px;
   height: 17px;
   fill: none;
@@ -427,3 +436,34 @@
   .welcome-actions { flex-direction: column; }
   .outline-button { width: 100%; }
 }
+
+.mobile-menu-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+}
+
+.mobile-menu-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+@media (max-width: 480px) {
+  .mobile-menu-toggle {
+    display: grid;
+  }
+}
+
+.inventory-fill-high{width:82%}
+.inventory-fill-medium{width:64%}
+.quick-icon svg,.activity-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

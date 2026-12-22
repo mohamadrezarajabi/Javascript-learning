@@ -22,28 +22,23 @@
   <body>
     <div class="app">
       <aside class="sidebar" id="sidebar"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
       <div class="main-wrapper">
         <header class="header" id="header">
+          <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
           <div class="header-page">
             <h1>داشبورد</h1>
             <span>خانه / داشبورد</span>
           </div>
           <label class="header-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+            <i data-lucide="search" aria-hidden="true"></i>
             <input type="search" placeholder="جستجو در NEXORA..." />
           </label>
           <div class="header-actions">
-            <div class="header-user">
-              <div><strong>سارا رحیمی</strong><span>مدیر کل سیستم</span></div>
-              <span class="header-avatar">سر</span>
-            </div>
-            <button class="header-icon" type="button" aria-label="اعلان‌ها">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
-              <i></i>
-            </button>
-            <button class="header-icon theme-shortcut" type="button" aria-label="تغییر پوسته">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path></svg>
-            </button>
+            <button class="header-icon" type="button" aria-label="اعلان‌ها"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="35" height="35" rx="9.5" fill="white"/><rect x="0.5" y="0.5" width="35" height="35" rx="9.5" stroke="#E9E7F3"/><path d="M13.5 15C13.5 13.8065 13.9741 12.6619 14.818 11.818C15.6619 10.9741 16.8065 10.5 18 10.5C19.1935 10.5 20.3381 10.9741 21.182 11.818C22.0259 12.6619 22.5 13.8065 22.5 15C22.5 20.25 24.75 21.75 24.75 21.75H11.25C11.25 21.75 13.5 20.25 13.5 15Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#646A88"/><path d="M16.7251 24.75C16.8506 24.9783 17.0352 25.1688 17.2595 25.3014C17.4837 25.434 17.7395 25.504 18.0001 25.504C18.2607 25.504 18.5164 25.434 18.7407 25.3014C18.965 25.1688 19.1496 24.9783 19.2751 24.75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#646A88"/></svg><span class="notification-dot" aria-hidden="true"></span></button><div class="header-avatar" role="img" aria-label="پروفایل کاربر">سر</div>
+            
           </div>
         </header>
 
@@ -55,11 +50,11 @@
             </div>
             <div class="welcome-actions">
               <button class="outline-button" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"></path><path d="M5 17v3h14v-3"></path></svg>
+                <i data-lucide="download" aria-hidden="true"></i>
                 خروجی گزارش
               </button>
               <button class="outline-button" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+                <i data-lucide="calendar" aria-hidden="true"></i>
                 پنجشنبه، ۱۲ آذر ۱۴۰۵
               </button>
             </div>
@@ -67,25 +62,25 @@
 
           <section class="stats-grid" aria-label="آمار کلی">
             <article class="stat-card stat-purple">
-              <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"></path></svg></span>
+              <span class="stat-icon"><i data-lucide="users" aria-hidden="true"></i></span>
               <span class="stat-label">کل مشتریان</span>
               <strong>۱٬۲۴۸</strong>
               <span class="stat-change">۱۲٫۵٪+ <small>نسبت به ماه قبل</small></span>
             </article>
             <article class="stat-card stat-green">
-              <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6M10 21h.01M18 21h.01"></path></svg></span>
+              <span class="stat-icon"><i data-lucide="shopping-cart" aria-hidden="true"></i></span>
               <span class="stat-label">کل سفارش‌ها</span>
               <strong>۸۶۴</strong>
               <span class="stat-change">۸٫۲٪+ <small>نسبت به ماه قبل</small></span>
             </article>
             <article class="stat-card stat-orange">
-              <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"></path></svg></span>
+              <span class="stat-icon"><i data-lucide="wallet" aria-hidden="true"></i></span>
               <span class="stat-label">فروش کل (تومان)</span>
               <strong>۴۸۲٫۶ میلیون</strong>
               <span class="stat-change">۱۵٫۳٪+ <small>نسبت به ماه قبل</small></span>
             </article>
             <article class="stat-card stat-blue">
-              <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"></path></svg></span>
+              <span class="stat-icon"><i data-lucide="package" aria-hidden="true"></i></span>
               <span class="stat-label">محصولات و خدمات</span>
               <strong>۱۵۶</strong>
               <span class="stat-change">۴٫۱٪+ <small>نسبت به ماه قبل</small></span>
@@ -123,7 +118,7 @@
                 <div><span><i class="blue-dot"></i>مشتریان جدید (این ماه)</span><strong>۲۲۵ <small>۱۸٪</small></strong></div>
                 <div><span><i class="gray-dot"></i>مشتریان غیرفعال</span><strong>۱۴۹ <small>۱۲٪</small></strong></div>
               </div>
-              <div class="inventory-progress"><div><span>محصولات کامل</span><strong>۱۲۸ از ۱۵۶</strong></div><i><b style="width:82%"></b></i><div><span>موجودی انبار</span><strong>۶۴٪</strong></div><i><b class="orange-progress" style="width:64%"></b></i></div>
+              <div class="inventory-progress"><div><span>محصولات کامل</span><strong>۱۲۸ از ۱۵۶</strong></div><i><b class="inventory-fill inventory-fill-high"></b></i><div><span>موجودی انبار</span><strong>۶۴٪</strong></div><i><b class="inventory-fill inventory-fill-medium orange-progress"></b></i></div>
             </article>
 
             <article class="panel orders-panel">
@@ -132,11 +127,11 @@
                 <table class="orders-table">
                   <thead><tr><th>سفارش</th><th>محصول / خدمت</th><th>مبلغ (تومان)</th><th>وضعیت</th></tr></thead>
                   <tbody>
-                    <tr><td><a>#۱۰۴۸</a></td><td><span class="product-mark purple-mark">◇</span><div>طراحی وب‌سایت شرکتی<small>خدمات</small></div></td><td>۱٬۲۸۰٬۰۰۰</td><td><span class="status status-waiting">در انتظار</span></td></tr>
-                    <tr><td><a>#۱۰۴۷</a></td><td><span class="product-mark blue-mark">▤</span><div>هاستینگ وب‌سایت آنلاین<small>خدمات</small></div></td><td>۸۵۰٬۰۰۰</td><td><span class="status status-progress">در حال پردازش</span></td></tr>
-                    <tr><td><a>#۱۰۴۶</a></td><td><span class="product-mark green-mark">⬡</span><div>کرم مرطوب‌کننده آبرسان<small>محصول</small></div></td><td>۶۴۰٬۰۰۰</td><td><span class="status status-done">تکمیل شده</span></td></tr>
-                    <tr><td><a>#۱۰۴۵</a></td><td><span class="product-mark orange-mark">▣</span><div>پکیج مراقبت ماهانه<small>خدمات</small></div></td><td>۲٬۴۵۰٬۰۰۰</td><td><span class="status status-done">تکمیل شده</span></td></tr>
-                    <tr><td><a>#۱۰۴۴</a></td><td><span class="product-mark red-mark">▧</span><div>ضدعفونی‌کننده SPF50<small>محصول</small></div></td><td>۵۲۰٬۰۰۰</td><td><span class="status status-cancel">لغو شده</span></td></tr>
+                    <tr><td><a>#۱۰۴۸</a></td><td><span class="product-mark purple-mark"><i data-lucide="briefcase" aria-hidden="true"></i></span><div>طراحی وب‌سایت شرکتی<small>خدمات</small></div></td><td>۱٬۲۸۰٬۰۰۰</td><td><span class="status status-waiting">در انتظار</span></td></tr>
+                    <tr><td><a>#۱۰۴۷</a></td><td><span class="product-mark blue-mark"><i data-lucide="briefcase" aria-hidden="true"></i></span><div>هاستینگ وب‌سایت آنلاین<small>خدمات</small></div></td><td>۸۵۰٬۰۰۰</td><td><span class="status status-progress">در حال پردازش</span></td></tr>
+                    <tr><td><a>#۱۰۴۶</a></td><td><span class="product-mark green-mark"><i data-lucide="package" aria-hidden="true"></i></span><div>کرم مرطوب‌کننده آبرسان<small>محصول</small></div></td><td>۶۴۰٬۰۰۰</td><td><span class="status status-done">تکمیل شده</span></td></tr>
+                    <tr><td><a>#۱۰۴۵</a></td><td><span class="product-mark orange-mark"><i data-lucide="briefcase" aria-hidden="true"></i></span><div>پکیج مراقبت ماهانه<small>خدمات</small></div></td><td>۲٬۴۵۰٬۰۰۰</td><td><span class="status status-done">تکمیل شده</span></td></tr>
+                    <tr><td><a>#۱۰۴۴</a></td><td><span class="product-mark red-mark"><i data-lucide="package" aria-hidden="true"></i></span><div>ضدعفونی‌کننده SPF50<small>محصول</small></div></td><td>۵۲۰٬۰۰۰</td><td><span class="status status-cancel">لغو شده</span></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -145,11 +140,11 @@
             <article class="panel activity-panel">
               <div class="panel-heading"><div><h3>فعالیت‌های اخیر</h3><p>آخرین رویدادهای سیستم</p></div><a href="./activity.html">همه <span>‹</span></a></div>
               <ul class="activity-list">
-                <li><span class="activity-icon purple-activity">🛒</span><div><strong>سفارش #۱۰۴۸ ثبت شد</strong><p>علی کریمی · ۲ دقیقه پیش</p></div></li>
-                <li><span class="activity-icon green-activity">＋</span><div><strong>مشتری جدید به سیستم اضافه شد</strong><p>سارا رحیمی · ۱۵ دقیقه پیش</p></div></li>
-                <li><span class="activity-icon blue-activity">↻</span><div><strong>وضعیت سفارش #۱۰۴۶ به تکمیل‌شده تغییر کرد</strong><p>سیستم · ۳۰ دقیقه پیش</p></div></li>
-                <li><span class="activity-icon orange-activity">✎</span><div><strong>قیمت محصول کرم ویتامین C به‌روزرسانی شد</strong><p>امیر رضایی · ۱ ساعت پیش</p></div></li>
-                <li><span class="activity-icon gray-activity">▤</span><div><strong>مقاله راهنمای انتخاب ضدآفتاب منتشر شد</strong><p>مدیر محتوا · ۲ ساعت پیش</p></div></li>
+                <li><span class="activity-icon purple-activity"><i data-lucide="activity" aria-hidden="true"></i></span><div><strong>سفارش #۱۰۴۸ ثبت شد</strong><p>علی کریمی · ۲ دقیقه پیش</p></div></li>
+                <li><span class="activity-icon green-activity"><i data-lucide="user-plus" aria-hidden="true"></i></span><div><strong>مشتری جدید به سیستم اضافه شد</strong><p>سارا رحیمی · ۱۵ دقیقه پیش</p></div></li>
+                <li><span class="activity-icon blue-activity"><i data-lucide="refresh" aria-hidden="true"></i></span><div><strong>وضعیت سفارش #۱۰۴۶ به تکمیل‌شده تغییر کرد</strong><p>سیستم · ۳۰ دقیقه پیش</p></div></li>
+                <li><span class="activity-icon orange-activity"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.75 11.25C21.941 11.0243 22.1773 10.8405 22.4438 10.7105C22.7102 10.5805 23.0011 10.507 23.2977 10.4948C23.5944 10.4825 23.8904 10.5318 24.1668 10.6394C24.4432 10.747 24.694 10.9107 24.9032 11.1199C25.1124 11.3291 25.2755 11.5793 25.3819 11.8545C25.4883 12.1298 25.5359 12.424 25.5215 12.7185C25.507 13.013 25.431 13.3012 25.2982 13.5649C25.1653 13.8286 24.9787 14.0619 24.75 14.25L14.625 24.375L10.5 25.5L11.625 21.375L21.75 11.25Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#646A88"/><path d="M20.25 12.75L23.25 15.75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#646A88"/></svg></span><div><strong>قیمت محصول کرم ویتامین C به‌روزرسانی شد</strong><p>امیر رضایی · ۱ ساعت پیش</p></div></li>
+                <li><span class="activity-icon gray-activity"><i data-lucide="file-text" aria-hidden="true"></i></span><div><strong>مقاله راهنمای انتخاب ضدآفتاب منتشر شد</strong><p>مدیر محتوا · ۲ ساعت پیش</p></div></li>
               </ul>
             </article>
           </section>
@@ -157,17 +152,18 @@
           <section class="panel quick-panel">
             <div class="panel-heading"><div><h3>دسترسی سریع</h3><p>پرکاربردترین عملیات در یک کلیک</p></div></div>
             <div class="quick-actions">
-              <a href="./orders.html"><span class="quick-icon purple-quick">🛒</span><span><strong>ثبت سفارش جدید</strong><small>ایجاد سفارش جدید</small></span><b>‹</b></a>
-              <a href="./customers.html"><span class="quick-icon green-quick">♙</span><span><strong>افزودن مشتری</strong><small>ثبت اطلاعات مشتری</small></span><b>‹</b></a>
-              <a href="./products.html"><span class="quick-icon orange-quick">⬡</span><span><strong>افزودن محصول</strong><small>ثبت محصول جدید</small></span><b>‹</b></a>
-              <a href="./content.html"><span class="quick-icon blue-quick">▤</span><span><strong>نوشتن مقاله</strong><small>انتشار یک مطلب</small></span><b>‹</b></a>
+              <a href="./orders.html"><span class="quick-icon purple-quick"><i data-lucide="shopping-cart" aria-hidden="true"></i></span><span><strong>ثبت سفارش جدید</strong><small>ایجاد سفارش جدید</small></span><b>‹</b></a>
+              <a href="./customers.html"><span class="quick-icon green-quick"><i data-lucide="user-plus" aria-hidden="true"></i></span><span><strong>افزودن مشتری</strong><small>ثبت اطلاعات مشتری</small></span><b>‹</b></a>
+              <a href="./products.html"><span class="quick-icon orange-quick"><i data-lucide="package" aria-hidden="true"></i></span><span><strong>افزودن محصول</strong><small>ثبت محصول جدید</small></span><b>‹</b></a>
+              <a href="./content.html"><span class="quick-icon blue-quick"><i data-lucide="file-text" aria-hidden="true"></i></span><span><strong>نوشتن مقاله</strong><small>انتشار یک مطلب</small></span><b>‹</b></a>
             </div>
           </section>
         </main>
       </div>
     </div>
     <script src="../../../assets/preloader/preloader.js" defer></script>
-    <script type="module" src="../js/app.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+<script type="module" src="../js/app.js"></script>
     <script type="module" src="../js/pages/dashboard.js"></script>
   </body>
 </html>

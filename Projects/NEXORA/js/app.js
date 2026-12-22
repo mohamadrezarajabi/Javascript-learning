@@ -18,6 +18,7 @@ async function loadSidebar() {
 
   sidebarContainer.replaceWith(sidebar);
   initSidebar();
+  window.lucide?.createIcons();
 }
 
 loadSidebar().catch((error) => console.error(error));
