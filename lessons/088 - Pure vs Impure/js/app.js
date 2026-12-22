@@ -2,37 +2,46 @@
   Pure vs Impure Functions
 
   Pure Function:
-  - Same input always produces the same output.
-  - Does not create side effects.
+  - Depends only on its input.
+  - Returns a value without changing external state.
 
   Impure Function:
-  - Can modify external variables.
   - Can create side effects.
+  - This example modifies an external variable.
 */
 
 //* Way 1 - Select Elements
 
 const numberInput = document.querySelector("#number-input");
 
-const pureBtn = document.querySelector("#pure-btn");
-const impureBtn = document.querySelector("#impure-btn");
+const runPureBtn = document.querySelector("#run-pure");
+const runImpureBtn = document.querySelector("#run-impure");
+const runBothBtn = document.querySelector("#run-both");
 const resetBtn = document.querySelector("#reset-btn");
 
-const pureResult = document.querySelector("#pure-result");
-const impureResult = document.querySelector("#impure-result");
+const pureInput = document.querySelector("#pure-input");
+const pureOutput = document.querySelector("#pure-output");
 
-const globalResult = document.querySelector("#global-result");
-const changeCount = document.querySelector("#change-count");
+const impureInput = document.querySelector("#impure-input");
+const impureOutput = document.querySelector("#impure-output");
 
-const sideEffectMessage = document.querySelector("#side-effect-message");
+const pureFeedback = document.querySelector("#pure-feedback");
+const impureFeedback = document.querySelector("#impure-feedback");
 
-const codeResult = document.querySelector("#code-result");
-const finalResult = document.querySelector("#final-result");
+const stateBefore = document.querySelector("#state-before");
+const stateAfter = document.querySelector("#state-after");
+const currentResult = document.querySelector("#current-result");
+const stateMessage = document.querySelector("#state-message");
 
-//* Way 2 - External Variables
+const inputError = document.querySelector("#input-error");
+const discoveryResult = document.querySelector("#discovery-result");
+
+const levelButtons = document.querySelectorAll(".level-btn");
+const levelExplanation = document.querySelector("#level-explanation");
+
+//* Way 2 - External Variable
 
 let result = 0;
-let changes = 0;
 
 //* Way 3 - Pure Function
 
@@ -42,87 +51,217 @@ function double(number) {
 
 //* Way 4 - Impure Function
 
-function impureDouble(number) {
+function doubleAndStore(number) {
   result = number * 2;
-
-  changes++;
 
   return result;
 }
 
-//* Way 5 - Run Pure Function
+//* Way 5 - Read Input
 
-pureBtn.addEventListener("click", function () {
-  const number = Number(numberInput.value);
+function getInput() {
+  const value = numberInput.value.trim();
 
-  // Call the pure function.
+  if (value === "") {
+    inputError.textContent = "لطفاً یک عدد وارد کن.";
+    return null;
+  }
+
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) {
+    inputError.textContent = "عدد وارد شده معتبر نیست.";
+    return null;
+  }
+
+  inputError.textContent = "";
+
+  return number;
+}
+
+//* Way 6 - Update External State Display
+
+function updateState(before, after, message) {
+  stateBefore.textContent = before;
+  stateAfter.textContent = after;
+
+  currentResult.textContent = result;
+
+  stateMessage.textContent = message;
+}
+
+//* Way 7 - Run Pure Function
+
+function runPure() {
+  const number = getInput();
+
+  if (number === null) return;
+
+  // Execute the pure function.
   const output = double(number);
 
-  pureResult.textContent = output;
+  pureInput.textContent = number;
+  pureOutput.textContent = output;
 
-  codeResult.textContent = `function double(number) {
-  return number * 2;
+  pureFeedback.textContent = `تابع عدد ${number} را دریافت کرد و ${output} را برگرداند.`;
+
+  // External state remains unchanged.
+  updateState(
+    result,
+    result,
+    `تابع Pure اجرا شد. مقدار result قبل و بعد از اجرا ${result} باقی ماند؛ چون تابع آن را تغییر نمی‌دهد.`,
+  );
+
+  discoveryResult.textContent =
+    "تابع Pure فقط محاسبه را انجام داد و خروجی را برگرداند. هیچ تغییری در متغیر بیرونی ایجاد نشد.";
 }
 
-const output = double(${number});`;
+//* Way 8 - Run Impure Function
 
-  finalResult.textContent = `تابع Pure عدد ${number} رو دو برابر کرد و مقدار ${output} رو برگردوند. هیچ متغیر بیرونی تغییر نکرد.`;
+function runImpure() {
+  const number = getInput();
 
-  sideEffectMessage.textContent =
-    "تابع Pure اجرا شد؛ مقدار متغیر بیرونی همچنان بدون تغییر باقی موند.";
-});
+  if (number === null) return;
 
-//* Way 6 - Run Impure Function
+  // Save the previous external value.
+  const previousResult = result;
 
-impureBtn.addEventListener("click", function () {
-  const number = Number(numberInput.value);
+  // Execute the impure function.
+  const output = doubleAndStore(number);
 
-  // Call the impure function.
-  const output = impureDouble(number);
+  impureInput.textContent = number;
+  impureOutput.textContent = output;
 
-  impureResult.textContent = output;
+  impureFeedback.textContent = `تابع علاوه بر برگرداندن ${output}، متغیر بیرونی result را هم مقداردهی کرد.`;
 
-  globalResult.textContent = result;
-  changeCount.textContent = changes;
+  updateState(
+    previousResult,
+    result,
+    `Side Effect اتفاق افتاد! تابع مقدار result را از ${previousResult} به ${result} تغییر داد.`,
+  );
 
-  codeResult.textContent = `let result = ${result};
-
-function impureDouble(number) {
-  result = number * 2;
-  return result;
+  discoveryResult.textContent =
+    "تابع Impure هم مانند تابع Pure خروجی را برگرداند؛ اما یک تغییر اضافی هم ایجاد کرد: متغیر بیرونی result را تغییر داد.";
 }
 
-const output = impureDouble(${number});`;
+//* Way 9 - Run Both Functions
 
-  sideEffectMessage.textContent = `متغیر بیرونی result تغییر کرد و مقدار جدید آن ${result} است.`;
+function runBoth() {
+  const number = getInput();
 
-  finalResult.textContent = `تابع Impure عدد ${number} رو دو برابر کرد؛ علاوه بر خروجی، متغیر بیرونی result هم تغییر کرد.`;
-});
+  if (number === null) return;
 
-//* Way 7 - Reset Experiment
+  // Execute the pure function first.
+  const pureValue = double(number);
 
-resetBtn.addEventListener("click", function () {
+  pureInput.textContent = number;
+  pureOutput.textContent = pureValue;
+
+  pureFeedback.textContent =
+    "تابع Pure فقط نتیجه را برگرداند و به متغیر بیرونی دست نزد.";
+
+  // Execute the impure function.
+  const previousResult = result;
+  const impureValue = doubleAndStore(number);
+
+  impureInput.textContent = number;
+  impureOutput.textContent = impureValue;
+
+  impureFeedback.textContent =
+    "تابع Impure نتیجه را برگرداند و متغیر بیرونی result را هم تغییر داد.";
+
+  updateState(
+    previousResult,
+    result,
+    `تابع Impure مقدار result را از ${previousResult} به ${result} تغییر داد.`,
+  );
+
+  // Compare the returned values.
+  if (Object.is(pureValue, impureValue)) {
+    discoveryResult.textContent = `هر دو تابع ورودی ${number} را دریافت کردند و خروجی ${pureValue} را برگرداندند. تفاوت اینجاست: Pure هیچ تغییر بیرونی ایجاد نکرد، اما Impure مقدار result را تغییر داد.`;
+  } else {
+    discoveryResult.textContent =
+      "خروجی دو تابع متفاوت است. رفتار و وضعیت بیرونی برنامه را بررسی کن.";
+  }
+}
+
+//* Way 10 - Reset Experiment
+
+function resetExperiment() {
   result = 0;
-  changes = 0;
 
-  globalResult.textContent = result;
-  changeCount.textContent = changes;
+  pureInput.textContent = "—";
+  pureOutput.textContent = "—";
 
-  pureResult.textContent = "منتظر اجرا...";
-  impureResult.textContent = "منتظر اجرا...";
+  impureInput.textContent = "—";
+  impureOutput.textContent = "—";
 
-  sideEffectMessage.textContent = "متغیر بیرونی به مقدار اولیه برگشت.";
+  pureFeedback.textContent = "تابع را اجرا کن تا نتیجه را ببینی.";
 
-  codeResult.textContent = "برای شروع یکی از توابع رو اجرا کن.";
+  impureFeedback.textContent = "تابع را اجرا کن تا نتیجه را ببینی.";
 
-  finalResult.textContent = "آزمایش بازنشانی شد. حالا دوباره توابع رو اجرا کن.";
+  updateState(
+    0,
+    0,
+    "متغیر بیرونی به مقدار اولیه برگشت. می‌توانی آزمایش را دوباره شروع کنی.",
+  );
+
+  inputError.textContent = "";
+
+  discoveryResult.textContent =
+    "هر دو تابع را با یک ورودی اجرا کن و تفاوت رفتارشان را بررسی کن.";
+}
+
+//* Way 11 - Change Explanation Level
+
+const levelDetails = {
+  beginner:
+    "تابع Pure فقط محاسبه می‌کند و جواب را برمی‌گرداند. تابع Impure علاوه بر جواب، می‌تواند چیزی را خارج از خودش تغییر دهد.",
+
+  intermediate:
+    "هر دو تابع به ازای این ورودی خروجی یکسانی دارند. تفاوت این است که doubleAndStore مقدار متغیر بیرونی result را تغییر می‌دهد. این تغییر یک Side Effect است.",
+
+  professional:
+    "تابع Pure به ورودی خود وابسته است و Side Effect قابل مشاهده ندارد. در این مثال double(number) قابل جایگزینی با مقدار بازگشتی آن است (Referential Transparency). اما doubleAndStore با تغییر binding بیرونی result وضعیت برنامه را تغییر می‌دهد.",
+};
+
+function changeLevel(event) {
+  const selectedButton = event.target.closest(".level-btn");
+
+  if (!selectedButton) return;
+
+  const selectedLevel = selectedButton.dataset.level;
+
+  levelButtons.forEach(function (button) {
+    button.classList.remove("active");
+  });
+
+  selectedButton.classList.add("active");
+
+  levelExplanation.textContent = levelDetails[selectedLevel];
+}
+
+//* Way 12 - Event Listeners
+
+runPureBtn.addEventListener("click", runPure);
+
+runImpureBtn.addEventListener("click", runImpure);
+
+runBothBtn.addEventListener("click", runBoth);
+
+resetBtn.addEventListener("click", resetExperiment);
+
+levelButtons.forEach(function (button) {
+  button.addEventListener("click", changeLevel);
 });
 
 /*
   !NOTE:
 
-  - Pure functions do not modify external state.
-  - Impure functions can create side effects.
-  - Changing an external variable is a side effect.
-  - Local variables inside a function are allowed.
+  - Both functions receive the same input.
+  - Both functions return the same result in this example.
+  - A pure function does not create observable side effects.
+  - The impure function modifies the external variable result.
+  - Changing external state is a side effect.
+  - Local variables inside a function do not make it impure.
 */

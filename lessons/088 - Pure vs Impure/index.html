@@ -19,7 +19,7 @@
       type="image/webp"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="./css/style.css"/>
+    <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
     <link rel="stylesheet" href="../../assets/style/common.css" />
   </head>
@@ -101,126 +101,219 @@
 
     <div class="page">
       <div class="wrap">
-        <div class="function-lesson">
-          <header class="lesson-header">
-            <span class="lesson-tag">JavaScript Fundamentals</span>
+        <div class="function-lab">
+          <header class="lab-header">
+            <span class="lab-tag">JavaScript · Functions</span>
             <h1>Pure vs Impure Functions</h1>
-            <p>
-              تفاوت توابع خالص و ناخالص رو با اجرای کد و مشاهده نتیجه یاد بگیر.
-            </p>
+            <p>دو تابع، یک ورودی و دو رفتار متفاوت؛ خودت امتحان کن!</p>
           </header>
 
-          <section class="demo-card">
-            <div class="card-heading">
-              <span class="step-number">01</span>
-              <div>
-                <h2>آزمایش توابع</h2>
-                <p>یک عدد وارد کن و هر دو تابع رو اجرا کن.</p>
-              </div>
+          <section class="level-panel">
+            <div class="level-heading">
+              <strong>سطح توضیحات</strong>
+              <span>متناسب با دانش خودت انتخاب کن</span>
             </div>
 
-            <label for="number-input">عدد ورودی</label>
+            <div class="level-buttons">
+              <button class="level-btn active" data-level="beginner">
+                مبتدی
+              </button>
+
+              <button class="level-btn" data-level="intermediate">متوسط</button>
+
+              <button class="level-btn" data-level="professional">
+                حرفه‌ای
+              </button>
+            </div>
+
+            <p id="level-explanation">
+              تابع Pure فقط محاسبه می‌کند و جواب را برمی‌گرداند. تابع Impure
+              علاوه بر جواب، می‌تواند چیزی را خارج از خودش تغییر دهد.
+            </p>
+          </section>
+
+          <section class="experiment-panel">
+            <div class="experiment-heading">
+              <div>
+                <h2>شروع آزمایش</h2>
+                <p>یک عدد وارد کن و دو تابع را با همان عدد اجرا کن.</p>
+              </div>
+              <span class="experiment-number">01</span>
+            </div>
+
+            <label for="number-input">عدد ورودی (Input)</label>
+
             <input
               type="number"
               id="number-input"
               value="21"
-              placeholder="یک عدد وارد کن"
+              step="any"
+              placeholder="مثلاً 21"
             />
 
-            <div class="function-actions">
-              <button id="pure-btn" class="pure-btn">
-                اجرای Pure Function
+            <p id="input-error" class="input-error" aria-live="polite"></p>
+
+            <div class="main-actions">
+              <button id="run-both" class="compare-btn">
+                اجرای هر دو و مقایسه
               </button>
 
-              <button id="impure-btn" class="impure-btn">
-                اجرای Impure Function
-              </button>
-            </div>
-
-            <div class="function-results">
-              <div class="result-card pure-card">
-                <span class="result-label">Pure Function</span>
-                <strong id="pure-result">منتظر اجرا...</strong>
-                <p>بدون تغییر متغیرهای بیرونی</p>
-              </div>
-
-              <div class="result-card impure-card">
-                <span class="result-label">Impure Function</span>
-                <strong id="impure-result">منتظر اجرا...</strong>
-                <p>همراه با تغییر متغیر بیرونی</p>
-              </div>
+              <button id="reset-btn" class="reset-btn">بازنشانی</button>
             </div>
           </section>
 
-          <section class="demo-card">
-            <div class="card-heading">
-              <span class="step-number">02</span>
+          <section class="function-grid">
+            <!-- Pure Function -->
+
+            <article class="function-card pure-card">
+              <div class="function-heading">
+                <div>
+                  <span class="function-type">PURE FUNCTION</span>
+                  <h2>تابع خالص</h2>
+                </div>
+
+                <span class="function-icon">P</span>
+              </div>
+
+              <p class="function-description">
+                فقط ورودی را دریافت می‌کند، محاسبه را انجام می‌دهد و نتیجه را
+                برمی‌گرداند.
+              </p>
+
+              <div class="code-heading">
+                <span>JavaScript</span>
+                <span>Code</span>
+              </div>
+
+              <pre><code>function double(number) {
+  return number * 2;
+}</code></pre>
+
+              <button id="run-pure" class="run-btn pure-run">
+                <span>▶</span> اجرای Pure
+              </button>
+
+              <div class="output-panel">
+                <span class="output-heading">OUTPUT</span>
+
+                <div class="output-row">
+                  <span>Input</span>
+                  <strong id="pure-input">—</strong>
+                </div>
+
+                <div class="output-row">
+                  <span>Return</span>
+                  <strong id="pure-output" class="pure-value">—</strong>
+                </div>
+              </div>
+
+              <div class="function-feedback" id="pure-feedback">
+                تابع را اجرا کن تا نتیجه را ببینی.
+              </div>
+            </article>
+
+            <!-- Impure Function -->
+
+            <article class="function-card impure-card">
+              <div class="function-heading">
+                <div>
+                  <span class="function-type">IMPURE FUNCTION</span>
+                  <h2>تابع ناخالص</h2>
+                </div>
+
+                <span class="function-icon">I</span>
+              </div>
+
+              <p class="function-description">
+                علاوه بر محاسبه و برگرداندن نتیجه، مقدار یک متغیر بیرونی را هم
+                تغییر می‌دهد.
+              </p>
+
+              <div class="code-heading">
+                <span>JavaScript</span>
+                <span>Code</span>
+              </div>
+
+              <pre><code>let result = 0;
+
+function doubleAndStore(number) {
+  result = number * 2;
+  return result;
+}</code></pre>
+
+              <button id="run-impure" class="run-btn impure-run">
+                <span>▶</span> اجرای Impure
+              </button>
+
+              <div class="output-panel">
+                <span class="output-heading">OUTPUT</span>
+
+                <div class="output-row">
+                  <span>Input</span>
+                  <strong id="impure-input">—</strong>
+                </div>
+
+                <div class="output-row">
+                  <span>Return</span>
+                  <strong id="impure-output" class="impure-value">—</strong>
+                </div>
+              </div>
+
+              <div class="function-feedback" id="impure-feedback">
+                تابع را اجرا کن تا نتیجه را ببینی.
+              </div>
+            </article>
+          </section>
+
+          <!-- External State -->
+
+          <section class="state-panel">
+            <div class="state-heading">
               <div>
-                <h2>مشاهده Side Effect</h2>
-                <p>ببین اجرای تابع ناخالص چه تغییری ایجاد می‌کنه.</p>
+                <h2>بررسی متغیر بیرونی</h2>
+                <p>متغیری که بیرون از تابع تعریف شده است.</p>
+              </div>
+
+              <span class="state-label">GLOBAL STATE</span>
+            </div>
+
+            <div class="state-flow">
+              <div class="state-box">
+                <span>قبل از اجرا</span>
+                <strong id="state-before">0</strong>
+              </div>
+
+              <span class="state-arrow">→</span>
+
+              <div class="state-box">
+                <span>بعد از اجرا</span>
+                <strong id="state-after">0</strong>
               </div>
             </div>
 
-            <div class="variable-display">
-              <div>
-                <span>متغیر بیرونی result</span>
-                <strong id="global-result">0</strong>
-              </div>
-
-              <span class="variable-arrow">←</span>
-
-              <div>
-                <span>تعداد تغییرات</span>
-                <strong id="change-count">0</strong>
-              </div>
+            <div class="state-message" id="state-message" aria-live="polite">
+              هنوز تغییری اتفاق نیفتاده است. تابع Impure را اجرا کن و تغییر
+              متغیر result را ببین.
             </div>
 
-            <p class="explanation" id="side-effect-message">
-              هنوز هیچ تغییری در متغیر بیرونی ایجاد نشده.
+            <div class="current-state">
+              <span>مقدار فعلی result:</span>
+              <strong id="current-result">0</strong>
+            </div>
+          </section>
+
+          <!-- Final Explanation -->
+
+          <section class="discovery-panel">
+            <span class="discovery-tag">WHAT HAPPENED?</span>
+
+            <h2>تفاوت اصلی را دیدی؟</h2>
+
+            <p id="discovery-result">
+              هر دو تابع با یک ورودی، می‌توانند خروجی یکسانی داشته باشند. تفاوت
+              در این است که تابع Impure متغیر بیرونی را تغییر می‌دهد، اما تابع
+              Pure چنین اثری ندارد.
             </p>
-
-            <button id="reset-btn" class="reset-btn">بازنشانی آزمایش</button>
-          </section>
-
-          <section class="demo-card">
-            <div class="card-heading">
-              <span class="step-number">03</span>
-              <div>
-                <h2>کد اجرا شده</h2>
-                <p>کد تابعی که اجرا کردی رو بررسی کن.</p>
-              </div>
-            </div>
-
-            <pre id="code-result">برای شروع یکی از توابع رو اجرا کن.</pre>
-
-            <div class="result-box">
-              <strong>نتیجه آزمایش</strong>
-              <p id="final-result">منتظر اجرای اولین تابع هستیم.</p>
-            </div>
-          </section>
-
-          <section class="concept-card">
-            <h2>نکته‌های مهم</h2>
-
-            <div class="concept-item">
-              <strong>Pure Function</strong>
-              <p>با ورودی یکسان، خروجی یکسان می‌دهد و هیچ Side Effect ندارد.</p>
-            </div>
-
-            <div class="concept-item">
-              <strong>Impure Function</strong>
-              <p>
-                ممکن است متغیرهای بیرونی را تغییر دهد یا اثر جانبی دیگری داشته
-                باشد.
-              </p>
-            </div>
-
-            <div class="concept-item">
-              <strong>Side Effect</strong>
-              <p>
-                هر تغییری که تابع خارج از محاسبه و مقدار بازگشتی خودش ایجاد کند.
-              </p>
-            </div>
           </section>
         </div>
       </div>

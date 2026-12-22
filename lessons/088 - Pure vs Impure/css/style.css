@@ -19,263 +19,499 @@ body {
   font-family: sans-serif;
   text-align: center;
 }
-.function-lesson {
+.function-lab {
+  --lab-bg: #1e1e2e;
+  --lab-surface: #181825;
+  --lab-border: #313244;
+  --lab-text: #cdd6f4;
+  --lab-muted: #a6adc8;
+  --lab-blue: #89b4fa;
+  --lab-green: #a6e3a1;
+  --lab-red: #f38ba8;
+
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  color: #cdd6f4;
+  gap: 20px;
+  color: var(--lab-text);
 }
 
-.function-lesson .lesson-header {
-  padding: 10px 0 20px;
+/* Header */
+
+.function-lab .lab-header {
+  padding: 8px 0;
 }
 
-.function-lesson .lesson-tag {
+.function-lab .lab-tag {
   display: inline-block;
-  color: #89b4fa;
-  font-size: 13px;
+  color: var(--lab-blue);
+  font-size: 12px;
   margin-bottom: 12px;
+  letter-spacing: 1px;
 }
 
-.function-lesson h1 {
-  font-size: clamp(25px, 4vw, 36px);
-  margin: 0 0 12px;
+.function-lab .lab-header h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  margin: 0 0 10px;
 }
 
-.function-lesson h2 {
-  font-size: 19px;
-  margin: 0 0 7px;
-}
-
-.function-lesson p {
-  color: #a6adc8;
+.function-lab .lab-header p,
+.function-lab .experiment-heading p,
+.function-lab .state-heading p {
+  color: var(--lab-muted);
+  font-size: 13px;
   line-height: 1.8;
   margin: 0;
 }
 
-.function-lesson .demo-card,
-.function-lesson .concept-card {
-  background: #1e1e2e;
-  border: 1px solid #313244;
-  border-radius: 14px;
-  padding: 22px;
+/* Level Panel */
+
+.function-lab .level-panel,
+.function-lab .experiment-panel,
+.function-lab .state-panel,
+.function-lab .discovery-panel {
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+  border-radius: 12px;
+  padding: 20px;
 }
 
-.function-lesson .card-heading {
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-  margin-bottom: 24px;
-}
-
-.function-lesson .step-number {
-  display: grid;
-  place-items: center;
-  min-width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #313244;
-  color: #89b4fa;
-  font-size: 13px;
-}
-
-.function-lesson label {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-
-.function-lesson input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #45475a;
-  border-radius: 8px;
-  background: #181825;
-  color: #cdd6f4;
-  font: inherit;
-  outline: none;
-}
-
-.function-lesson input:focus {
-  border-color: #89b4fa;
-}
-
-.function-lesson .function-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.function-lesson button {
-  padding: 12px 16px;
-  border: none;
-  border-radius: 8px;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.function-lesson button:hover {
-  opacity: 0.85;
-  transform: translateY(-2px);
-}
-
-.function-lesson .pure-btn {
-  background: #89b4fa;
-  color: #181825;
-}
-
-.function-lesson .impure-btn {
-  background: #f38ba8;
-  color: #181825;
-}
-
-.function-lesson .reset-btn {
-  margin-top: 16px;
-  background: #313244;
-  color: #cdd6f4;
-}
-
-.function-lesson .function-results {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 22px;
-}
-
-.function-lesson .result-card {
-  padding: 18px;
-  border-radius: 10px;
-  background: #181825;
-  border: 1px solid #313244;
-}
-
-.function-lesson .result-label {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 15px;
-}
-
-.function-lesson .pure-card .result-label {
-  color: #89b4fa;
-}
-
-.function-lesson .impure-card .result-label {
-  color: #f38ba8;
-}
-
-.function-lesson .result-card strong {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 10px;
-  overflow-wrap: anywhere;
-}
-
-.function-lesson .result-card p {
-  font-size: 12px;
-}
-
-.function-lesson .variable-display {
+.function-lab .level-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 18px;
-  border-radius: 10px;
-  background: #181825;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
-.function-lesson .variable-display div {
+.function-lab .level-heading strong {
+  font-size: 14px;
+}
+
+.function-lab .level-heading span {
+  color: var(--lab-muted);
+  font-size: 11px;
+}
+
+.function-lab .level-buttons {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
-.function-lesson .variable-display span {
-  color: #a6adc8;
+.function-lab .level-btn {
+  flex: 1;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  color: var(--lab-muted);
+  border-radius: 7px;
+  padding: 10px;
+  font: inherit;
   font-size: 12px;
+  cursor: pointer;
 }
 
-.function-lesson .variable-display strong {
-  font-size: 24px;
-  color: #f38ba8;
+.function-lab .level-btn.active {
+  background: #313d56;
+  border-color: var(--lab-blue);
+  color: var(--lab-blue);
 }
 
-.function-lesson .variable-arrow {
-  font-size: 22px !important;
-}
-
-.function-lesson .explanation {
-  margin-top: 16px;
+.function-lab #level-explanation {
+  margin: 0;
   font-size: 13px;
+  color: var(--lab-text);
+  line-height: 1.9;
 }
 
-.function-lesson pre {
-  padding: 18px;
-  border-radius: 10px;
-  background: #181825;
-  color: #a6e3a1;
-  overflow-x: auto;
-  direction: ltr;
-  text-align: left;
-  font-size: 13px;
-  line-height: 1.8;
-  white-space: pre;
-}
+/* Experiment */
 
-.function-lesson .result-box {
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: 9px;
-  background: #313244;
-}
-
-.function-lesson .result-box strong {
-  display: block;
-  margin-bottom: 8px;
-  color: #89b4fa;
-}
-
-.function-lesson .result-box p {
-  font-size: 13px;
-}
-
-.function-lesson .concept-card h2 {
+.function-lab .experiment-heading,
+.function-lab .state-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 20px;
 }
 
-.function-lesson .concept-item {
-  padding: 15px 0;
-  border-top: 1px solid #313244;
+.function-lab .experiment-heading h2,
+.function-lab .state-heading h2,
+.function-lab .discovery-panel h2 {
+  font-size: 18px;
+  margin: 0 0 7px;
 }
 
-.function-lesson .concept-item strong {
-  display: block;
-  margin-bottom: 7px;
-  color: #89b4fa;
-}
-
-.function-lesson .concept-item p {
+.function-lab .experiment-number {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: var(--lab-surface);
+  color: var(--lab-blue);
+  border-radius: 8px;
   font-size: 13px;
 }
 
-@media (max-width: 600px) {
-  .function-lesson .demo-card,
-  .function-lesson .concept-card {
-    padding: 16px;
-  }
+.function-lab label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
 
-  .function-lesson .function-results {
+.function-lab #number-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #45475a;
+  background: var(--lab-surface);
+  color: var(--lab-text);
+  outline: none;
+  font: inherit;
+}
+
+.function-lab #number-input:focus {
+  border-color: var(--lab-blue);
+}
+
+.function-lab .input-error {
+  color: var(--lab-red);
+  font-size: 12px;
+  margin: 7px 0 0;
+  min-height: 16px;
+}
+
+.function-lab .main-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.function-lab button {
+  font-family: inherit;
+  transition: 0.2s ease;
+}
+
+.function-lab button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.function-lab button:focus-visible,
+.function-lab input:focus-visible {
+  outline: 2px solid var(--lab-blue);
+  outline-offset: 3px;
+}
+
+.function-lab button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.function-lab .compare-btn {
+  flex: 1;
+  background: var(--lab-blue);
+  color: #181825;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.function-lab .reset-btn {
+  background: var(--lab-surface);
+  color: var(--lab-text);
+  border: 1px solid var(--lab-border);
+  border-radius: 8px;
+  padding: 13px 18px;
+  cursor: pointer;
+}
+
+/* Function Cards */
+
+.function-lab .function-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.function-lab .function-card {
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.function-lab .function-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.function-lab .function-type {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.function-lab .pure-card .function-type {
+  color: var(--lab-green);
+}
+
+.function-lab .impure-card .function-type {
+  color: var(--lab-red);
+}
+
+.function-lab .function-heading h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.function-lab .function-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--lab-surface);
+  font-weight: 700;
+}
+
+.function-lab .pure-card .function-icon {
+  color: var(--lab-green);
+}
+
+.function-lab .impure-card .function-icon {
+  color: var(--lab-red);
+}
+
+.function-lab .function-description {
+  color: var(--lab-muted);
+  font-size: 12px;
+  line-height: 1.9;
+  min-height: 45px;
+}
+
+.function-lab .code-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  color: var(--lab-muted);
+  font-size: 10px;
+}
+
+.function-lab pre {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: 8px;
+  padding: 15px;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 12px;
+  margin: 0;
+}
+
+.function-lab pre code {
+  color: var(--lab-text);
+  font-family: Consolas, monospace;
+}
+
+.function-lab .run-btn {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 7px;
+  margin-top: 13px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.function-lab .pure-run {
+  background: #263c36;
+  color: var(--lab-green);
+}
+
+.function-lab .impure-run {
+  background: #482b38;
+  color: var(--lab-red);
+}
+
+.function-lab .output-panel {
+  margin-top: 15px;
+  background: var(--lab-surface);
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.function-lab .output-heading {
+  display: block;
+  color: var(--lab-muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.function-lab .output-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.function-lab .output-row span {
+  color: var(--lab-muted);
+}
+
+.function-lab .output-row strong {
+  overflow-wrap: anywhere;
+}
+
+.function-lab .pure-value {
+  color: var(--lab-green);
+}
+
+.function-lab .impure-value {
+  color: var(--lab-red);
+}
+
+.function-lab .function-feedback {
+  margin-top: 12px;
+  padding: 11px;
+  background: var(--lab-surface);
+  border-radius: 7px;
+  color: var(--lab-muted);
+  font-size: 11px;
+  line-height: 1.9;
+  min-height: 42px;
+}
+
+/* External State */
+
+.function-lab .state-label {
+  color: var(--lab-red);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.function-lab .state-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--lab-surface);
+  padding: 18px;
+  border-radius: 9px;
+}
+
+.function-lab .state-box {
+  text-align: center;
+  flex: 1;
+}
+
+.function-lab .state-box span {
+  display: block;
+  color: var(--lab-muted);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.function-lab .state-box strong {
+  display: block;
+  color: var(--lab-red);
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.function-lab .state-arrow {
+  color: var(--lab-muted);
+  font-size: 22px;
+}
+
+.function-lab .state-message {
+  margin-top: 13px;
+  padding: 13px;
+  border-radius: 8px;
+  background: #292333;
+  color: var(--lab-text);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.function-lab .current-state {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+.function-lab .current-state span {
+  color: var(--lab-muted);
+}
+
+.function-lab .current-state strong {
+  color: var(--lab-red);
+  font-size: 18px;
+}
+
+/* Discovery */
+
+.function-lab .discovery-tag {
+  color: var(--lab-blue);
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.function-lab .discovery-panel p {
+  color: var(--lab-muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .function-lab .function-grid {
     grid-template-columns: 1fr;
   }
 
-  .function-lesson .function-actions {
+  .function-lab .function-description {
+    min-height: auto;
+  }
+
+  .function-lab .level-heading {
+    align-items: flex-start;
     flex-direction: column;
   }
 
-  .function-lesson .function-actions button {
-    width: 100%;
+  .function-lab .level-buttons {
+    gap: 5px;
+  }
+
+  .function-lab .level-btn {
+    padding: 9px 5px;
+    font-size: 11px;
+  }
+
+  .function-lab .experiment-panel,
+  .function-lab .level-panel,
+  .function-lab .state-panel,
+  .function-lab .discovery-panel {
+    padding: 15px;
   }
 }
