@@ -1,0 +1,281 @@
+body {
+  background-color: #5f5f5f;
+  --color-accent: #fff;
+  font-family: "Vazirmatn";
+}
+
+.page {
+  flex: 1 0 auto;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: #1e1e2e;
+  color: #fff;
+  font-family: sans-serif;
+  text-align: center;
+}
+.function-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #cdd6f4;
+}
+
+.function-lesson .lesson-header {
+  padding: 10px 0 20px;
+}
+
+.function-lesson .lesson-tag {
+  display: inline-block;
+  color: #89b4fa;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.function-lesson h1 {
+  font-size: clamp(25px, 4vw, 36px);
+  margin: 0 0 12px;
+}
+
+.function-lesson h2 {
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.function-lesson p {
+  color: #a6adc8;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.function-lesson .demo-card,
+.function-lesson .concept-card {
+  background: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.function-lesson .card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.function-lesson .step-number {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #313244;
+  color: #89b4fa;
+  font-size: 13px;
+}
+
+.function-lesson label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.function-lesson input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #45475a;
+  border-radius: 8px;
+  background: #181825;
+  color: #cdd6f4;
+  font: inherit;
+  outline: none;
+}
+
+.function-lesson input:focus {
+  border-color: #89b4fa;
+}
+
+.function-lesson .function-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.function-lesson button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.function-lesson button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.function-lesson .pure-btn {
+  background: #89b4fa;
+  color: #181825;
+}
+
+.function-lesson .impure-btn {
+  background: #f38ba8;
+  color: #181825;
+}
+
+.function-lesson .reset-btn {
+  margin-top: 16px;
+  background: #313244;
+  color: #cdd6f4;
+}
+
+.function-lesson .function-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.function-lesson .result-card {
+  padding: 18px;
+  border-radius: 10px;
+  background: #181825;
+  border: 1px solid #313244;
+}
+
+.function-lesson .result-label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.function-lesson .pure-card .result-label {
+  color: #89b4fa;
+}
+
+.function-lesson .impure-card .result-label {
+  color: #f38ba8;
+}
+
+.function-lesson .result-card strong {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.function-lesson .result-card p {
+  font-size: 12px;
+}
+
+.function-lesson .variable-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #181825;
+}
+
+.function-lesson .variable-display div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.function-lesson .variable-display span {
+  color: #a6adc8;
+  font-size: 12px;
+}
+
+.function-lesson .variable-display strong {
+  font-size: 24px;
+  color: #f38ba8;
+}
+
+.function-lesson .variable-arrow {
+  font-size: 22px !important;
+}
+
+.function-lesson .explanation {
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.function-lesson pre {
+  padding: 18px;
+  border-radius: 10px;
+  background: #181825;
+  color: #a6e3a1;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre;
+}
+
+.function-lesson .result-box {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 9px;
+  background: #313244;
+}
+
+.function-lesson .result-box strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #89b4fa;
+}
+
+.function-lesson .result-box p {
+  font-size: 13px;
+}
+
+.function-lesson .concept-card h2 {
+  margin-bottom: 20px;
+}
+
+.function-lesson .concept-item {
+  padding: 15px 0;
+  border-top: 1px solid #313244;
+}
+
+.function-lesson .concept-item strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #89b4fa;
+}
+
+.function-lesson .concept-item p {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .function-lesson .demo-card,
+  .function-lesson .concept-card {
+    padding: 16px;
+  }
+
+  .function-lesson .function-results {
+    grid-template-columns: 1fr;
+  }
+
+  .function-lesson .function-actions {
+    flex-direction: column;
+  }
+
+  .function-lesson .function-actions button {
+    width: 100%;
+  }
+}
