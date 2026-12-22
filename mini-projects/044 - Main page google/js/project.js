@@ -5,11 +5,11 @@ const history = document.querySelector(".recent-searches");
 const recentSearch = document.querySelector(".recent-search");
 const recentHeaderBotton = document.querySelector(".recent-header button");
 
-searchInput.addEventListener("click", function () {
+searchInput.addEventListener("click", () => {
   searchForm.classList.add("is-open");
 });
 
-document.addEventListener("click", function (event) {
+document.addEventListener("click", (event) => {
   if (!searchForm.contains(event.target)) {
     searchForm.classList.remove("is-open");
   }
@@ -37,7 +37,7 @@ function saveLogal(name) {
 
   const savedHistory = JSON.parse(localStorage.getItem("history"));
 
-  savedHistory.forEach(function (item) {
+  savedHistory.forEach((item) => {
     recentSearch.insertAdjacentHTML(
       "beforeend",
       `<div class="recent-item">${item}</div>`,
@@ -45,7 +45,7 @@ function saveLogal(name) {
   });
 }
 
-searchInput.addEventListener("input", async function () {
+searchInput.addEventListener("input", async () => {
   const query = searchInput.value.trim();
 
   if (!query) {
@@ -77,7 +77,7 @@ searchInput.addEventListener("input", async function () {
     }
     suggestionsElem.addEventListener(
       "click",
-      function (event) {
+      (event) => {
         searchInput.value = event.target.innerHTML;
         saveLogal(searchInput.value);
         searchForm.requestSubmit();
@@ -91,7 +91,7 @@ searchInput.addEventListener("input", async function () {
 
 const savedHistory = JSON.parse(localStorage.getItem("history")) || [];
 
-savedHistory.forEach(function (item) {
+savedHistory.forEach((item) => {
   recentSearch.insertAdjacentHTML(
     "beforeend",
     `<div class="recent-item">${item}</div>`,
@@ -100,14 +100,14 @@ savedHistory.forEach(function (item) {
 
 recentSearch.addEventListener(
   "click",
-  function (event) {
+  (event) => {
     searchInput.value = event.target.innerHTML;
     searchForm.requestSubmit();
   },
   { capture: true },
 );
 
-recentHeaderBotton.addEventListener('click', function (){
-  recentSearch.innerHTML = ''
-  localStorage.setItem('history',JSON.stringify([]))
-})
+recentHeaderBotton.addEventListener("click", () => {
+  recentSearch.innerHTML = "";
+  localStorage.setItem("history", JSON.stringify([]));
+});
