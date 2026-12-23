@@ -589,12 +589,6 @@ body.body-adv {
     padding-inline: 42px;
   }
 
-  .img-svg {
-    top: 12px;
-    left: auto;
-    right: 13px;
-  }
-
   .autocomplete-panel {
     max-height: min(42svh, 360px);
   }
