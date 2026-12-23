@@ -1,0 +1,151 @@
+:root {
+  --bg-primary: #080d1c;
+  --bg-secondary: #0d1529;
+  --bg-card: #101a30;
+  --bg-input: #121e35;
+
+  --color-primary: #278bfa;
+  --color-primary-hover: #1675e5;
+  --color-accent: #38bdf8;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-placeholder: #64748b;
+
+  --border-color: #24334f;
+  --border-focus: #278bfa;
+
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+
+  --radius-card: 24px;
+  --radius-input: 12px;
+  --radius-button: 12px;
+
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --transition: 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  font-family: "vazirmatn", sans-serif;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-us {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--bg-card);
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 70px 20px 20px;
+}
+
+.img-contact {
+  position: absolute;
+  right: 50%;
+  top: -66px;
+  transform: translateX(50%);
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.534));
+}
+
+.contact-us h2 {
+  color: var(--text-primary);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.contact-us p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: -12px;
+}
+
+.input-group {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+}
+
+.contact-us input,
+.contact-us textarea {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+  padding: 15px;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.contact-us input::placeholder,
+.contact-us textarea::placeholder {
+  color: var(--text-placeholder);
+}
+
+.contact-us input:focus,
+.contact-us textarea:focus {
+  border-color: var(--border-focus);
+}
+
+.contact-us textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact-us button {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-button);
+  padding: 15px;
+  background-color: var(--color-primary);
+  color: white;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.contact-us button:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+button:disabled {
+  background-color: #2789fa54;
+  cursor: no-drop;
+}
+
+@media (max-width: 480px) {
+  .contact-us {
+    padding: 85px 20px 24px;
+  }
+
+  .contact-us h2 {
+    font-size: 21px;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+}
