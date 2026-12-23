@@ -139,6 +139,7 @@ button:disabled {
 @media (max-width: 480px) {
   .contact-us {
     padding: 85px 20px 24px;
+    margin: 1.75rem 0;
   }
 
   .contact-us h2 {
