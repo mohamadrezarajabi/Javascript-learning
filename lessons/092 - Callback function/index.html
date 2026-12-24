@@ -1,263 +1,143 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Callback Function</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Vazirmatn:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <link
-      rel="preload"
-      as="image"
-      href="../../assets/images/Logo.webp"
-      type="image/webp"
-      fetchpriority="high"
-    />
-    <link rel="stylesheet" href="./css/style.css" />
-    <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
-    <link rel="stylesheet" href="../../assets/style/common.css" />
-  </head>
-  <body>
-    <div
-      class="preloader"
-      id="preloader"
-      role="status"
-      aria-live="polite"
-      style="
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-      "
-    >
-      <span class="visually-hidden">Loading</span>
-      <div
-        class="preloader__logo"
-        style="
-          display: grid;
-          width: min(clamp(180px, 26vw, 340px), 60vh);
-          max-width: calc(100vw - 48px);
-        "
-      >
-        <img
-          class="preloader__layer preloader__layer--m"
-          src="../../assets/images/Logo.webp"
-          alt=""
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-          decoding="async"
-          style="
-            grid-area: 1 / 1;
-            display: block;
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-          "
-        />
-        <img
-          class="preloader__layer preloader__layer--r"
-          src="../../assets/images/Logo.webp"
-          alt=""
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-          decoding="async"
-          style="
-            grid-area: 1 / 1;
-            display: block;
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-          "
-        />
-        <img
-          class="preloader__layer preloader__layer--shine"
-          src="../../assets/images/Logo.webp"
-          alt=""
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-          decoding="async"
-          aria-hidden="true"
-          style="
-            grid-area: 1 / 1;
-            display: block;
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-          "
-        />
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callback Function | JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="../../assets/images/Logo.webp" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="../../assets/preloader/preloader.css" />
+  <link rel="stylesheet" href="../../assets/style/common.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden">
+    <span class="visually-hidden">Loading</span>
+    <div class="preloader__logo" style="display:grid;width:min(clamp(180px,26vw,340px),60vh);max-width:calc(100vw - 48px)">
+      <img class="preloader__layer preloader__layer--m" src="../../assets/images/Logo.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" style="grid-area:1/1;display:block;width:100%;height:auto;max-width:100%" />
+      <img class="preloader__layer preloader__layer--r" src="../../assets/images/Logo.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" style="grid-area:1/1;display:block;width:100%;height:auto;max-width:100%" />
+      <img class="preloader__layer preloader__layer--shine" src="../../assets/images/Logo.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" aria-hidden="true" style="grid-area:1/1;display:block;width:100%;height:auto;max-width:100%" />
     </div>
+  </div>
 
-    <div class="page">
-      <div class="wrap">
-        <div class="callback-project" dir="rtl">
-          <header>
-            <h1>توابع Callback در جاوااسکریپت</h1>
-            <p>
-              Callback تابعی است که به تابع دیگری داده می‌شود تا در زمان مناسب
-              اجرا شود. در این درس، کاربرد آن را در رویدادها، متدهای آرایه و
-              مدیریت ترتیب اجرای کد بررسی می‌کنیم.
-            </p>
-          </header>
+  <main class="page">
+    <div class="wrap">
+      <article class="callback-project">
+        <header class="lesson-hero">
+          <span class="eyebrow">JAVASCRIPT • FUNCTIONS</span>
+          <h1>Callback Function</h1>
+          <p class="hero-lead">گاهی لازم است یک تابع، تابع دیگری را دریافت کند تا در زمان مناسب اجرا کند. به این تابعِ دریافت‌شده، <strong>Callback</strong> می‌گوییم.</p>
+          <div class="hero-flow"><span>تابع اصلی</span><span>←</span><span>دریافت Callback</span><span>←</span><span>اجرای Callback</span></div>
+        </header>
 
-          <!-- Example 1 -->
-          <section class="callback-card">
-            <h2>۱. رویداد کلیک (Event Listener)</h2>
-            <p>
-              تابع clickHandler به addEventListener داده شده است؛ مرورگر آن را
-              هنگام رخ‌دادن رویداد کلیک اجرا می‌کند.
-            </p>
+        <section class="lesson-section">
+          <div class="section-heading"><span class="section-number">01</span><div><h2>Callback چیست؟</h2><p>What is it?</p></div></div>
+          <p>Callback یک تابع است که آن را به‌عنوان آرگومان به تابع دیگری می‌دهیم. تابع دریافت‌کننده تصمیم می‌گیرد چه زمانی Callback را اجرا کند؛ مثلاً هنگام کلیک کاربر، برای هر عضو آرایه یا بعد از پایان یک تایمر.</p>
+          <div class="code-example" dir="ltr">
+            <code>function greet(callback) {</code>
+            <code>  console.log("Hello");</code>
+            <code>  callback();</code>
+            <code>}</code>
+            <code>greet(myFunction);</code>
+          </div>
+          <p class="small-note">در این مثال، <code>myFunction</code> را بدون پرانتز می‌فرستیم؛ چون می‌خواهیم خود تابع را تحویل بدهیم، نه اینکه همان لحظه اجرا شود.</p>
+        </section>
 
-            <button id="clickBtn">کلیک کن</button>
-            <p id="clickResult" class="result">منتظر کلیک هستیم...</p>
-          </section>
+        <section class="lesson-section">
+          <div class="section-heading"><span class="section-number">02</span><div><h2>Callback چطور کار می‌کند؟</h2><p>How it works • Try it</p></div></div>
+          <p>سه کاربرد رایج Callback را با مثال‌های عملی بررسی کن:</p>
 
-          <!-- Example 2 -->
-          <section class="callback-card">
-            <h2>۲. متدهای آرایه (Array Methods)</h2>
-            <p>
-              متد filter تابع Callback را برای هر عضو آرایه اجرا می‌کند و فقط
-              عناصری را نگه می‌دارد که نتیجه تابع برای آن‌ها true باشد.
-            </p>
+          <div class="example-card">
+            <div class="example-title"><span class="level-tag">مبتدی</span><h3>۱. رویداد کلیک (Event Listener)</h3></div>
+            <p>تابع <code>clickHandler</code> را به <code>addEventListener</code> می‌دهیم. این تابع هنگام کلیک کاربر اجرا می‌شود، نه هنگام تعریف آن.</p>
+            <button id="clickBtn" class="primary-btn">روی من کلیک کن</button>
+            <p id="clickResult" class="feedback" aria-live="polite">منتظر کلیک هستیم...</p>
+          </div>
 
+          <div class="example-card">
+            <div class="example-title"><span class="level-tag">متوسط</span><h3>۲. متدهای آرایه (Array Methods)</h3></div>
+            <p>متد <code>filter()</code> تابع Callback را برای هر عضو آرایه اجرا می‌کند و فقط مواردی را نگه می‌دارد که نتیجه تابع برایشان <code>true</code> باشد.</p>
             <div class="numbers" id="numbers"></div>
+            <button id="filterBtn" class="primary-btn">نمایش اعداد زوج</button>
+            <button id="resetNumbersBtn" class="secondary-btn">بازگردانی آرایه</button>
+            <p id="filterResult" class="feedback" aria-live="polite">هنوز فیلتری انجام نشده است.</p>
+          </div>
 
-            <button id="filterBtn">فیلتر اعداد زوج</button>
-            <p id="filterResult" class="result">
-              نتیجه اینجا نمایش داده می‌شود.
-            </p>
-          </section>
+          <div class="example-card">
+            <div class="example-title"><span class="level-tag">متوسط</span><h3>۳. Callback در تابع سفارشی</h3></div>
+            <p>تابع <code>logger1</code> یک Callback دریافت می‌کند. اگر شرط ورود برقرار باشد، ابتدا Callback اجرا می‌شود و بعد ادامه تابع اصلی.</p>
+            <button id="loginBtn" class="primary-btn">اجرای دو تابع</button>
+            <div id="loggerResult" class="console" aria-live="polite"><span class="console-placeholder">ترتیب اجرای توابع اینجا نمایش داده می‌شود.</span></div>
+            <p class="small-note">چون Callback داخل <code>logger1</code> اجرا می‌شود، پیام <code>Logger 2</code> قبل از <code>Logger 1</code> نمایش داده خواهد شد.</p>
+          </div>
+        </section>
 
-          <!-- Example 3 -->
-          <section class="callback-card">
-            <h2>۳. Callback در توابع سفارشی</h2>
-            <p>
-              تابع logger1 یک تابع دیگر را به‌عنوان آرگومان دریافت می‌کند. در
-              صورت برقرار بودن شرط ورود، Callback را اجرا می‌کند.
-            </p>
+        <section class="lesson-section async-section">
+          <div class="section-heading"><span class="section-number">03</span><div><h2>Callback و ترتیب اجرای کد</h2><p>Sync &amp; Async • Try it</p></div></div>
+          <p>در هر دو آزمایش، ابتدا Log 1 و Log 2 نمایش داده می‌شوند. نمایش Log 3 با <code>setTimeout</code> برای حدود سه ثانیه بعد زمان‌بندی می‌شود. تفاوت این است که Log 4 و Log 5 قبل از آن اجرا شوند یا بعد از آن.</p>
 
-            <button id="loginBtn">اجرای Logger</button>
-            <div id="loggerResult" class="console" aria-live="polite">
-              خروجی توابع اینجا نمایش داده می‌شود.
-            </div>
-          </section>
+          <div class="experiment">
+            <div class="experiment-heading"><span class="experiment-index">A</span><div><h3>بدون انتظار برای Callback</h3><p>1 و 2 ← 4 و 5 ← (حدود 3 ثانیه) ← 3</p></div></div>
+            <p>تایمر Log 3 شروع می‌شود، اما کد منتظر نمی‌ماند. اجرای تابع ادامه پیدا می‌کند و Log 4 و Log 5 زودتر نمایش داده می‌شوند.</p>
+            <button id="nonBlockingBtn" class="primary-btn">اجرای آزمایش A</button>
+            <p id="nonBlockingStatus" class="feedback" aria-live="polite">آماده اجرا</p>
+            <div id="nonBlockingOutput" class="console" aria-live="polite"><span class="console-placeholder">خروجی آزمایش A...</span></div>
+            <div class="expected-order" dir="ltr"><span>1</span><span>2</span><span>4</span><span>5</span><span class="delayed">3</span></div>
+          </div>
 
-          <!-- Example 4 -->
-          <section class="callback-card async-card">
-            <h2>۴. اجرای هم‌زمان و غیرهم‌زمان (Sync / Async)</h2>
-            <p>
-              در هر دو آزمایش، نمایش Log 3 با یک تایمر سه‌ثانیه‌ای به تعویق
-              می‌افتد. تفاوت در این است که آیا اجرای Log 4 و Log 5 منتظر آن
-              می‌ماند یا نه.
-            </p>
+          <div class="experiment">
+            <div class="experiment-heading"><span class="experiment-index">B</span><div><h3>اجرای 4 و 5 بعد از Callback</h3><p>1 و 2 ← (حدود 3 ثانیه) ← 3 و سپس 4 و 5</p></div></div>
+            <p>این بار Log 4 و Log 5 را داخل Callback قرار می‌دهیم. بنابراین تا وقتی Log 3 اجرا نشده، تابع آخر شروع نمی‌شود.</p>
+            <button id="sequentialBtn" class="primary-btn">اجرای آزمایش B</button>
+            <p id="sequentialStatus" class="feedback" aria-live="polite">آماده اجرا</p>
+            <div id="sequentialOutput" class="console" aria-live="polite"><span class="console-placeholder">خروجی آزمایش B...</span></div>
+            <div class="expected-order" dir="ltr"><span>1</span><span>2</span><span class="delayed">3</span><span>4</span><span>5</span></div>
+          </div>
 
-            <div class="async-experiment">
-              <h3>آزمایش اول: ادامه اجرای برنامه بدون انتظار</h3>
-              <p>
-                ابتدا Log 1 و Log 2 اجرا می‌شوند. تایمر Log 3 شروع می‌شود،
-                اما برنامه منتظر نمی‌ماند؛ بنابراین Log 4 و Log 5 زودتر
-                نمایش داده می‌شوند. حدود سه ثانیه بعد، Log 3 ظاهر می‌شود.
-              </p>
-              <button id="nonBlockingBtn">اجرای آزمایش اول</button>
-              <p id="nonBlockingStatus" class="result" aria-live="polite">
-                آماده اجرا
-              </p>
-              <div id="nonBlockingOutput" class="console" aria-live="polite">
-                خروجی آزمایش اول...
-              </div>
-            </div>
+          <div class="important-note"><strong>تفاوت مهم:</strong> در هر دو آزمایش، <code>setTimeout</code> غیرهم‌زمان است و برنامه را متوقف نمی‌کند. در آزمایش B، Callback ترتیب اجرای مرحله بعد را کنترل می‌کند؛ این به معنی متوقف‌کردن کل برنامه برای سه ثانیه نیست. زمان ۳۰۰۰ میلی‌ثانیه حداقل تأخیر درخواستی است، نه تضمین اجرای دقیق در همان لحظه.</div>
+        </section>
 
-            <div class="async-experiment">
-              <h3>آزمایش دوم: اجرای مرحله بعد پس از Callback</h3>
-              <p>
-                این بار Log 4 و Log 5 به‌عنوان Callback به تابع زمان‌بندی‌شده
-                داده می‌شوند. در نتیجه ابتدا Log 1 و Log 2، سپس حدود سه ثانیه
-                بعد Log 3 و در پایان Log 4 و Log 5 اجرا می‌شوند.
-              </p>
-              <button id="sequentialBtn">اجرای آزمایش دوم</button>
-              <p id="sequentialStatus" class="result" aria-live="polite">
-                آماده اجرا
-              </p>
-              <div id="sequentialOutput" class="console" aria-live="polite">
-                خروجی آزمایش دوم...
-              </div>
-            </div>
+        <section class="lesson-section">
+          <div class="section-heading"><span class="section-number">04</span><div><h2>جمع‌بندی و نکته حرفه‌ای</h2><p>Understand the difference</p></div></div>
+          <div class="summary-grid">
+            <div><h3>هم‌زمان (Synchronous)</h3><p>دستورات در همان جریان اجرا، به‌ترتیب پیش می‌روند؛ دستور بعدی پس از پایان دستور فعلی اجرا می‌شود.</p></div>
+            <div><h3>غیرهم‌زمان (Asynchronous)</h3><p>عملیاتی مثل تایمر یا درخواست شبکه شروع می‌شود و برنامه می‌تواند در این فاصله کارهای دیگر را انجام دهد.</p></div>
+          </div>
+          <p class="small-note">هر Callback الزاماً غیرهم‌زمان نیست: Callback در <code>filter()</code> و مثال تابع سفارشی ما هم‌زمان اجرا می‌شود؛ اما Callback مربوط به <code>setTimeout()</code> بعداً اجرا خواهد شد. برای درک عمیق‌تر این رفتار، مفاهیم Call Stack و Event Loop را دنبال کن.</p>
+          <p class="next-topics">مسیر ادامه یادگیری:<strong>Callback → Promise → Async/Await → Fetch</strong></p>
+        </section>
 
-            <p class="async-note">
-              نکته: هر دو آزمایش غیرهم‌زمان هستند؛ setTimeout اجرای برنامه را
-              متوقف نمی‌کند. در آزمایش دوم، Callback فقط ترتیب مراحل بعدی را
-              کنترل می‌کند. اجرای هم‌زمان (Sync) یعنی دستورات به‌ترتیب و بدون
-              زمان‌بندی غیرهم‌زمان اجرا شوند.
-            </p>
-          </section>
-
-          <section class="callback-card concept-card">
-            <h2>جمع‌بندی: Sync و Async</h2>
-            <p>
-              در اجرای هم‌زمان، دستور بعدی پس از پایان دستور فعلی اجرا می‌شود.
-              در اجرای غیرهم‌زمان، عملیاتی مثل تایمر یا درخواست شبکه می‌تواند
-              شروع شود و برنامه در همین فاصله به اجرای کدهای دیگر ادامه دهد.
-              Callback راهی برای مشخص‌کردن کاری است که پس از آماده‌شدن نتیجه
-              انجام می‌شود.
-            </p>
-            <p class="result">
-              این مفاهیم پایه‌ای برای درک Promise، Async/Await و Fetch هستند.
-            </p>
-          </section>
-        </div>
-      </div>
+        <section class="lesson-section quiz-section">
+          <div class="section-heading"><span class="section-number">05</span><div><h2>درک خودت را بررسی کن</h2><p>Check understanding</p></div></div>
+          <p>کدام جمله درست است؟</p>
+          <div class="quiz-options" role="group" aria-label="سوال درک مطلب">
+            <button class="quiz-option" data-answer="wrong">هر Callback حتماً غیرهم‌زمان اجرا می‌شود.</button>
+            <button class="quiz-option" data-answer="correct">Callback می‌تواند هم‌زمان یا غیرهم‌زمان اجرا شود؛ این به نحوه استفاده از آن بستگی دارد.</button>
+            <button class="quiz-option" data-answer="wrong">setTimeout اجرای تمام کدهای برنامه را سه ثانیه متوقف می‌کند.</button>
+          </div>
+          <p id="quizResult" class="feedback" aria-live="polite">یک پاسخ را انتخاب کن.</p>
+        </section>
+      </article>
     </div>
+  </main>
 
-    <!-- MR Signature Footer -->
-    <footer class="mr-signature" dir="ltr" lang="en">
-      <div class="mr-signature__identity">
-        <img
-          src="../../assets/images/Logo.webp"
-          alt="logo"
-          class="mr-signature__badge"
-          aria-hidden="true"
-        />
-        <span class="mr-signature__text">
-          <span class="mr-signature__name">Mohamad Reza Rajabi</span>
-          <span class="mr-signature__role">— design &amp; development</span>
-        </span>
-      </div>
-      <div class="mr-signature__links">
-        <span class="mr-signature__year">© <span data-year></span></span>
-        <a
-          href="https://github.com/mohamadrezarajabi"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub profile"
-        >
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path
-              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
-            />
-          </svg>
-          <span>GitHub</span>
-        </a>
-      </div>
-      <script>
-        document
-          .querySelectorAll(".mr-signature [data-year]")
-          .forEach(function (el) {
-            el.textContent = new Date().getFullYear();
-          });
-      </script>
-    </footer>
-    <script src="js/app.js"></script>
-    <script src="../../assets/preloader/preloader.js" defer></script>
-  </body>
+  <footer class="mr-signature" dir="ltr" lang="en">
+    <div class="mr-signature__identity">
+      <img src="../../assets/images/Logo.webp" alt="logo" class="mr-signature__badge" aria-hidden="true" />
+      <span class="mr-signature__text"><span class="mr-signature__name">Mohamad Reza Rajabi</span><span class="mr-signature__role">— design &amp; development</span></span>
+    </div>
+    <div class="mr-signature__links">
+      <span class="mr-signature__year">© <span data-year></span></span>
+      <a href="https://github.com/mohamadrezarajabi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+    <script>document.querySelectorAll(".mr-signature [data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+  </footer>
+  <script src="js/app.js"></script>
+  <script src="../../assets/preloader/preloader.js" defer></script>
+</body>
 </html>
