@@ -19,6 +19,7 @@ body {
   font-family: sans-serif;
   text-align: center;
 }
+
 .callback-project {
   max-width: 750px;
   margin: 30px auto;
@@ -26,7 +27,7 @@ body {
   background: #1e1e2e;
   color: #cdd6f4;
   border-radius: 16px;
-  font-family: Arial, sans-serif;
+  font-family: "Vazirmatn", sans-serif;
 }
 
 .callback-project * {
@@ -46,8 +47,13 @@ body {
   font-size: 19px;
 }
 
+.callback-project h3 {
+  color: #89b4fa;
+  font-size: 16px;
+}
+
 .callback-project p {
-  line-height: 1.8;
+  line-height: 1.9;
   color: #bac2de;
 }
 
@@ -65,12 +71,19 @@ body {
   border-radius: 7px;
   background: #89b4fa;
   color: #1e1e2e;
+  font-family: inherit;
   font-weight: bold;
   cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
 }
 
 .callback-project button:hover {
   background: #74c7ec;
+}
+
+.callback-project button:disabled {
+  cursor: wait;
+  opacity: 0.55;
 }
 
 .result {
@@ -106,4 +119,58 @@ body {
   line-height: 2;
   overflow-wrap: anywhere;
   color: #a6adc8;
+  text-align: left;
+  direction: ltr;
+}
+
+.async-experiment {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #45475a;
+  border-radius: 10px;
+  text-align: right;
+}
+
+.async-experiment + .async-experiment {
+  margin-top: 16px;
+}
+
+.async-experiment h3 {
+  margin-top: 0;
+}
+
+.async-experiment .console {
+  text-align: left;
+}
+
+.console-line {
+  display: block;
+  color: #a6e3a1;
+}
+
+.async-note {
+  margin-top: 20px;
+  padding: 12px;
+  border-right: 3px solid #89b4fa;
+  background: #292a3c;
+  border-radius: 6px;
+}
+
+.concept-card {
+  border-color: #89b4fa;
+}
+
+@media (max-width: 600px) {
+  .callback-project {
+    margin: 10px auto;
+    padding: 12px;
+  }
+
+  .callback-card {
+    padding: 15px;
+  }
+
+  .async-experiment {
+    padding: 12px;
+  }
 }

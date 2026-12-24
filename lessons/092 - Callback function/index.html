@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Callback Function</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -105,8 +105,9 @@
           <header>
             <h1>توابع Callback در جاوااسکریپت</h1>
             <p>
-              در این پروژه سه کاربرد مختلف Callback را به‌صورت عملی بررسی
-              می‌کنیم.
+              Callback تابعی است که به تابع دیگری داده می‌شود تا در زمان مناسب
+              اجرا شود. در این درس، کاربرد آن را در رویدادها، متدهای آرایه و
+              مدیریت ترتیب اجرای کد بررسی می‌کنیم.
             </p>
           </header>
 
@@ -114,8 +115,8 @@
           <section class="callback-card">
             <h2>۱. رویداد کلیک (Event Listener)</h2>
             <p>
-              با کلیک روی دکمه، تابعی که به addEventListener داده‌ایم اجرا
-              می‌شود.
+              تابع clickHandler به addEventListener داده شده است؛ مرورگر آن را
+              هنگام رخ‌دادن رویداد کلیک اجرا می‌کند.
             </p>
 
             <button id="clickBtn">کلیک کن</button>
@@ -126,8 +127,8 @@
           <section class="callback-card">
             <h2>۲. متدهای آرایه (Array Methods)</h2>
             <p>
-              متد filter تابع Callback را برای بررسی تک‌تک اعداد آرایه اجرا
-              می‌کند.
+              متد filter تابع Callback را برای هر عضو آرایه اجرا می‌کند و فقط
+              عناصری را نگه می‌دارد که نتیجه تابع برای آن‌ها true باشد.
             </p>
 
             <div class="numbers" id="numbers"></div>
@@ -142,14 +143,77 @@
           <section class="callback-card">
             <h2>۳. Callback در توابع سفارشی</h2>
             <p>
-              تابع logger1 یک تابع دیگر را به‌عنوان آرگومان دریافت می‌کند. اگر
-              کاربر وارد شده باشد، آن تابع را اجرا می‌کند.
+              تابع logger1 یک تابع دیگر را به‌عنوان آرگومان دریافت می‌کند. در
+              صورت برقرار بودن شرط ورود، Callback را اجرا می‌کند.
             </p>
 
             <button id="loginBtn">اجرای Logger</button>
-            <div id="loggerResult" class="console">
+            <div id="loggerResult" class="console" aria-live="polite">
               خروجی توابع اینجا نمایش داده می‌شود.
             </div>
+          </section>
+
+          <!-- Example 4 -->
+          <section class="callback-card async-card">
+            <h2>۴. اجرای هم‌زمان و غیرهم‌زمان (Sync / Async)</h2>
+            <p>
+              در هر دو آزمایش، نمایش Log 3 با یک تایمر سه‌ثانیه‌ای به تعویق
+              می‌افتد. تفاوت در این است که آیا اجرای Log 4 و Log 5 منتظر آن
+              می‌ماند یا نه.
+            </p>
+
+            <div class="async-experiment">
+              <h3>آزمایش اول: ادامه اجرای برنامه بدون انتظار</h3>
+              <p>
+                ابتدا Log 1 و Log 2 اجرا می‌شوند. تایمر Log 3 شروع می‌شود،
+                اما برنامه منتظر نمی‌ماند؛ بنابراین Log 4 و Log 5 زودتر
+                نمایش داده می‌شوند. حدود سه ثانیه بعد، Log 3 ظاهر می‌شود.
+              </p>
+              <button id="nonBlockingBtn">اجرای آزمایش اول</button>
+              <p id="nonBlockingStatus" class="result" aria-live="polite">
+                آماده اجرا
+              </p>
+              <div id="nonBlockingOutput" class="console" aria-live="polite">
+                خروجی آزمایش اول...
+              </div>
+            </div>
+
+            <div class="async-experiment">
+              <h3>آزمایش دوم: اجرای مرحله بعد پس از Callback</h3>
+              <p>
+                این بار Log 4 و Log 5 به‌عنوان Callback به تابع زمان‌بندی‌شده
+                داده می‌شوند. در نتیجه ابتدا Log 1 و Log 2، سپس حدود سه ثانیه
+                بعد Log 3 و در پایان Log 4 و Log 5 اجرا می‌شوند.
+              </p>
+              <button id="sequentialBtn">اجرای آزمایش دوم</button>
+              <p id="sequentialStatus" class="result" aria-live="polite">
+                آماده اجرا
+              </p>
+              <div id="sequentialOutput" class="console" aria-live="polite">
+                خروجی آزمایش دوم...
+              </div>
+            </div>
+
+            <p class="async-note">
+              نکته: هر دو آزمایش غیرهم‌زمان هستند؛ setTimeout اجرای برنامه را
+              متوقف نمی‌کند. در آزمایش دوم، Callback فقط ترتیب مراحل بعدی را
+              کنترل می‌کند. اجرای هم‌زمان (Sync) یعنی دستورات به‌ترتیب و بدون
+              زمان‌بندی غیرهم‌زمان اجرا شوند.
+            </p>
+          </section>
+
+          <section class="callback-card concept-card">
+            <h2>جمع‌بندی: Sync و Async</h2>
+            <p>
+              در اجرای هم‌زمان، دستور بعدی پس از پایان دستور فعلی اجرا می‌شود.
+              در اجرای غیرهم‌زمان، عملیاتی مثل تایمر یا درخواست شبکه می‌تواند
+              شروع شود و برنامه در همین فاصله به اجرای کدهای دیگر ادامه دهد.
+              Callback راهی برای مشخص‌کردن کاری است که پس از آماده‌شدن نتیجه
+              انجام می‌شود.
+            </p>
+            <p class="result">
+              این مفاهیم پایه‌ای برای درک Promise، Async/Await و Fetch هستند.
+            </p>
           </section>
         </div>
       </div>
